@@ -32,10 +32,18 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | 25/11/2026 | Commenti: modificabili ed eliminabili dal proprio autore finché la consultazione è aperta; moderazione del promotore come estensione | perimetro |
 | 25/11/2026 | Si eliminano solo le bozze; una proposta pubblicata non si elimina (ritiro come estensione) | perimetro; voti e commenti ricevuti |
 | 25/11/2026 | Consultazione chiusa automaticamente alla scadenza | la chiusura anticipata è un'estensione |
-| 25/11/2026 | Editor e bozze in un solo caso d'uso; casi d'uso rinumerati: UC1–UC9 nucleo, E1–E12 estensioni | requisiti del 15/12 |
+| 25/11/2026 | Editor e bozze in un solo caso d'uso; casi d'uso rinumerati: UC1–UC9 nucleo, E1–E12 estensioni (superata il 09/12) | requisiti del 15/12 |
 | 25/11/2026 | Una sola bozza per consultazione; sezione «Le tue bozze» nella pagina della consultazione; salvataggio con il pulsante «Salva bozza»; titolo e descrizione obbligatori | il profilo è un'estensione |
 | 25/11/2026 | Elementi esistenti: rimuovibili e spostabili a costo zero; il budget copre solo gli elementi nuovi (ipotesi: il promotore riserva a parte una somma per rimozioni e spostamenti) | evita di modellare i costi di rimozione e spostamento |
 | 25/11/2026 | Prezzario usato come dato aperto, con la fonte citata; costo mostrato come «stima indicativa, IVA esclusa» | D.Lgs. 36/2023, All. I.14, art. 1 c. 2; verifica in [06](06-fonti-dati.md) |
+| 09/12/2026 | Casi d'uso in formato fully dressed (Cockburn), al livello degli obiettivi dell'utente: UC2 Aprire una consultazione, UC3 Proporre una sistemazione dello spazio, UC4 Esprimere un parere sulle proposte; UC1 Autenticarsi come sotto-funzione inclusa dai tre | i vecchi UC2–UC4, UC7 e UC8 (vedere, valutare, commentare) erano singole azioni: diventano passi di UC4; editor e pubblicazione (vecchi UC5 e UC6) sono un solo obiettivo, UC3 |
+| 09/12/2026 | Attori: Cittadino e Promotore (che lo specializza); OpenStreetMap attore di supporto. Niente attore «Visitatore» | essere autenticati è uno stato, non un ruolo: per leggere non serve, per proporre, valutare e commentare sì |
+| 09/12/2026 | Si pubblica solo una bozza salvata: con modifiche non salvate, il sistema chiede di salvarle prima (UC3 7a) | la proposta pubblicata è quella salvata e validata |
+| 09/12/2026 | Consultazioni solo su spazi in Abruzzo, finché c'è un solo prezzario; la lista dei risultati della ricerca mostra solo gli spazi in Abruzzo (UC2 4, 4b) | senza prezzario non c'è costo; il promotore non sceglie uno spazio che poi verrebbe rifiutato |
+| 09/12/2026 | Spazi ammessi: parchi, giardini e piazze; una piazza mappata solo come strada, senza perimetro chiuso, non si può usare (UC2 4, 6a) | sono gli spazi pubblici che il catalogo può arredare |
+| 09/12/2026 | Gli elementi di OpenStreetMap senza un tipo nel catalogo non si importano; il sistema dice quanti sono (UC2 6b) | non hanno un costo né un simbolo nell'editor |
+| 09/12/2026 | Niente criteri di accettazione nei casi d'uso: il formato non li prevede e il professore non li chiede; le estensioni descrivono già i casi limite e saranno la lista delle prove | documento breve, senza doppioni |
+| 09/12/2026 | Casi d'uso scritti «a scatola nera»: niente database, trigger, PostgREST o calcoli nel browser nei passi; i dettagli di progetto restano in [04](04-architettura.md), [05](05-api-rest.md) e [06](06-fonti-dati.md) | i requisiti dicono che cosa fa il sistema, non come |
 | 20/11/2026 | Una proposta pubblicata non si modifica: si rielabora | voti e commenti si riferiscono a quel disegno |
 | 20/11/2026 | La validità di una proposta la controlla il database (`valida_proposta`) | il client si può falsificare; le policy vedono una riga alla volta |
 | 20/11/2026 | Prezzi dal prezzario ufficiale, non indicativi | credibilità del computo |
@@ -43,7 +51,8 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 
 ## Punti aperti
 
-- [ ] Requisiti del 15 dicembre con nucleo ed estensioni
+- [ ] Requisiti del 15 dicembre con nucleo ed estensioni — casi d'uso riscritti il 09/12; mancano specifica supplementare (FURPS+) e mockup
+- [ ] Come `valida_proposta` comunica il motivo del rifiuto, da tradurre in messaggi (UC3 10c)
 - [x] Licenza del prezzario (25/11, vedi [06](06-fonti-dati.md)); conferma della Regione solo se la chiede il professore
 - [x] Annulla/ripeti e Wikidata/Commons fra le estensioni (25/11)
 - [x] Una proposta pubblicata non si elimina; ritiro come estensione E3 (25/11)

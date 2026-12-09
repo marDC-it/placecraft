@@ -17,7 +17,7 @@ I nomi delle tabelle sono provvisori.
 
 ## Niente funzioni RPC
 
-Non scriviamo funzioni SQL da chiamare come `/rest/v1/rpc/…`. Il costo di una proposta e la sintesi
-per il promotore (estensione) si calcolano nel front end, a partire dai dati letti con gli endpoint qui
-sopra. L'unica funzione nel database è `valida_proposta`, eseguita dal database stesso quando una
+Non scriviamo funzioni SQL da chiamare come `/rest/v1/rpc/…`. Il costo di una proposta, la media delle
+valutazioni con l'ordinamento delle proposte e la sintesi per il promotore (estensione) si calcolano nel
+front end, a partire dai dati letti con gli endpoint qui sopra. L'unica funzione nel database è `valida_proposta`, eseguita dal database stesso quando una
 proposta passa da bozza a pubblicata ([04](04-architettura.md)).

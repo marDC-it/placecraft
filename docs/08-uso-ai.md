@@ -15,6 +15,7 @@ Strumento usato finora: Claude.
 | nov 2026 | script `scripts/estrai-prezzario.mjs` (generato) e i JSON in `data/` |
 | nov 2026 | prima stesura di questa documentazione e del repository |
 | 25/11/2026 | ricerca sulle condizioni di riuso del prezzario |
+| 09/12/2026 | revisione dei casi d'uso: raggruppamento in tre obiettivi, schede fully dressed, diagramma UML, stile a scatola nera; verifica della coerenza del repository; glossario |
 
 ## Dove l'assistente ha sbagliato, e come ce ne siamo accorti
 
@@ -47,4 +48,4 @@ Strumento usato finora: Claude.
 - Ogni dato (prezzi, codici, fonti, norme) si verifica sulla fonte originale.
 - Credenziali, chiavi e dati personali non si incollano mai nell'assistente.
 - Restano nostri: il disegno dello stato dell'applicazione, dove vive lo stato, il modello dei
-  guasti, i criteri di accettazione.
+  guasti.

@@ -26,7 +26,7 @@
 
 - **Stato dell'applicazione** (Context): utente corrente (`AuthProvider`), con `is_promoter` letto dalla tabella `profiles`.
 - **Stato del componente**: l'editor (`useReducer`), i filtri (nell'URL, non nello stato).
-- **Stato derivato** (calcolato, non salvato): costo, avvisi, computo metrico; nelle estensioni anche le differenze tra originale e rielaborazione e la sintesi per il promotore.
+- **Stato derivato** (calcolato, non salvato): costo, avvisi, computo metrico, media delle valutazioni; nelle estensioni anche le differenze tra originale e rielaborazione e la sintesi per il promotore.
 
 ## La regola lato database
 

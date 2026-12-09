@@ -3,7 +3,7 @@
 Placecraft è un editor nel browser con cui i cittadini ridisegnano uno spazio pubblico reale, un
 parco o una piazza, entro un budget fissato da chi promuove la consultazione. Perimetro ed elementi
 esistenti arrivano da OpenStreetMap; i costi vengono dal prezzario ufficiale della Regione
-Abruzzo, voce per voce. Gli altri cittadini votano le proposte e le commentano. Rielaborazione delle
+Abruzzo, voce per voce. Gli altri cittadini valutano le proposte e le commentano. Rielaborazione delle
 proposte e sintesi per il promotore sono estensioni, dopo il nucleo.
 
 Progetto d'esame del corso **Front-End Engineering**, Università dell'Aquila, a.a. 2026/27.

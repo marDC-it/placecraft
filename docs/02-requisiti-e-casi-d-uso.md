@@ -47,8 +47,7 @@ UC1, sotto-funzione, non è nel diagramma.
 | UC3 | Proporre una sistemazione dello spazio | Cittadino | user-goal |
 | UC4 | Esprimere un parere sulle proposte | Cittadino | user-goal |
 
-I mockup coprono le schermate dei tre casi d'uso: apertura di una consultazione (UC2); editor (UC3);
-elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4).
+I mockup coprono le schermate dei tre casi d'uso: apertura di una consultazione (UC2); editor (UC3); elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4); più, in forma semplice, registrazione e account (UC1).
 
 **Regole comuni.** Una consultazione è **aperta** fino alla scadenza fissata dal promotore; dopo, il
 sistema rifiuta pubblicazioni, valutazioni e commenti, e la modifica o eliminazione di valutazioni e

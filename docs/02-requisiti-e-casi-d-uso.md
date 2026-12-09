@@ -14,7 +14,7 @@ qualunque momento); al termine, se non è detto altro, lo scenario riprende dal 
 
 ## I tre requisiti del corso
 
-| Requisito del professore | Come lo soddisfa Placecraft | Dove |
+| Requisito del progetto | Come lo soddisfa Placecraft | Dove |
 |---|---|---|
 | Una collezione listata, filtrata e ordinata | consultazioni filtrate per comune (di default quello del cittadino) e stato; proposte pubblicate filtrate per costo e ordinate per valutazione media, costo, data. Filtri e ordinamento nell'URL | UC4, passi 1-5 |
 | Creare, modificare, eliminare, con persistenza | consultazioni (UC2); bozze create, modificate, eliminate (UC3); valutazioni date, cambiate, ritirate e commenti scritti, modificati, eliminati (UC4) | UC2, UC3, UC4 |

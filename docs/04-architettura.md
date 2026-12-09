@@ -20,11 +20,12 @@
 | `/proposte/:id` | dettaglio di una proposta |
 | `/proposte/:id/rielabora` | editor, rielaborazione (estensione) |
 | `/nuova` | apertura di una consultazione (promotore) |
+| `/account` | il proprio comune (cambiarlo o toglierlo) |
 | `/profilo` | il proprio profilo (estensione) |
 
 ## Stato
 
-- **Stato dell'applicazione** (Context): utente corrente (`AuthProvider`), con `is_promoter` letto dalla tabella `profiles`.
+- **Stato dell'applicazione** (Context): utente corrente (`AuthProvider`), con `is_promoter` e il comune letti dalla tabella `profiles`. Se l'URL della home non ha filtri, il filtro iniziale è il comune dell'utente (o nessun comune), con le sole consultazioni aperte.
 - **Stato del componente**: l'editor (`useReducer`), i filtri (nell'URL, non nello stato).
 - **Stato derivato** (calcolato, non salvato): costo, avvisi, computo metrico, media delle valutazioni; nelle estensioni anche le differenze tra originale e rielaborazione e la sintesi per il promotore.
 

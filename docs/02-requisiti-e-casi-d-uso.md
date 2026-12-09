@@ -16,7 +16,7 @@ qualunque momento); al termine, se non è detto altro, lo scenario riprende dal 
 
 | Requisito del professore | Come lo soddisfa Placecraft | Dove |
 |---|---|---|
-| Una collezione listata, filtrata e ordinata | consultazioni filtrate per comune e stato; proposte pubblicate filtrate per costo e ordinate per valutazione media, costo, data. Filtri e ordinamento nell'URL | UC4, passi 1-5 |
+| Una collezione listata, filtrata e ordinata | consultazioni filtrate per comune (di default quello del cittadino) e stato; proposte pubblicate filtrate per costo e ordinate per valutazione media, costo, data. Filtri e ordinamento nell'URL | UC4, passi 1-5 |
 | Creare, modificare, eliminare, con persistenza | consultazioni (UC2); bozze create, modificate, eliminate (UC3); valutazioni date, cambiate, ritirate e commenti scritti, modificati, eliminati (UC4) | UC2, UC3, UC4 |
 | Dati dall'esterno | Nominatim e Overpass (UC2); prezzario regionale (UC3) | UC2, UC3 |
 | Regola che non può stare né nel client né nelle policy | `valida_proposta`: costo ricalcolato dal prezzario e perimetro controllato con PostGIS | UC3, passo 10 |
@@ -26,7 +26,7 @@ qualunque momento); al termine, se non è detto altro, lo scenario riprende dal 
 | Attore | Tipo | Chi è |
 |---|---|---|
 | **Cittadino** | primario | chiunque usi il sito. Per leggere non deve autenticarsi; per proporre, valutare e commentare sì (UC1) |
-| **Promotore** | primario | un cittadino riconosciuto come promotore (Comune, associazione, comitato di quartiere); l'abilitazione si fa a mano, senza un sistema di ruoli. Specializza Cittadino |
+| **Promotore** | primario | un cittadino riconosciuto come promotore (Comune, associazione, comitato di quartiere); l'abilitazione si fa a mano, senza un sistema di ruoli. Il suo nome pubblico (es. «Comune di Celano») compare sulle consultazioni che apre. Specializza Cittadino |
 | **OpenStreetMap** (Nominatim, Overpass) | di supporto | fornisce, in UC2, la ricerca dello spazio, il perimetro e gli elementi esistenti |
 
 Supabase (database, Auth, PostgREST) fa parte del sistema; il prezzario è un dato importato nel nostro
@@ -71,6 +71,7 @@ riporta l'attribuzione di OpenStreetMap.
 | E10 | Proposte mostrate sulla mappa; filtri per elementi e autore |
 | E11 | Profilo: le proprie bozze, proposte, valutazioni ricevute, commenti |
 | E12 | Altre regioni (importazione di un altro prezzario) |
+| E13 | Ambito territoriale del promotore: un promotore apre consultazioni solo nei comuni che gli sono assegnati |
 
 La divisione segue la condizione del professore. Annulla/ripeti è un'estensione perché il professore
 lo cita fra le cose che allargano il perimetro. Nel nucleo ci sono due cose che lui non nomina: la
@@ -82,9 +83,10 @@ l'autenticazione (UC1), perché proposte, valutazioni e commenti richiedono un u
 ## UC1 · Autenticarsi (sotto-funzione, brief)
 
 Inclusa da UC2, UC3 e UC4 quando il cittadino deve essere riconosciuto. Il cittadino si **registra** con
-email e password, oppure **accede** con le credenziali di un account esistente; il sistema lo riconosce e, se è un promotore, gli mostra anche le
+email e password e, se vuole, indica **il suo comune**, scelto dall'elenco dei comuni d'Abruzzo; oppure **accede** con le credenziali di un account esistente; il sistema lo riconosce e, se è un promotore, gli mostra anche le
 funzioni del promotore. In qualunque momento può **uscire**. Se le credenziali sono sbagliate, o l'email è già registrata, il
-sistema lo dice senza svuotare il modulo. Non c'è recupero della password.
+sistema lo dice senza svuotare il modulo. Non c'è recupero della password. Una volta autenticato, il
+cittadino può cambiare o togliere il suo comune.
 
 ---
 
@@ -100,14 +102,16 @@ sistema lo dice senza svuotare il modulo. Non c'è recupero della password.
 **Parti interessate e interessi**
 
 - **Promotore**: aprire una consultazione su uno spazio reale in pochi passi, senza ridisegnarlo a mano.
-- **Cittadini**: trovare lo spazio con il suo perimetro e gli elementi che contiene davvero.
+- **Cittadini**: trovare lo spazio con il suo perimetro e gli elementi che contiene davvero, e sapere chi
+  ha aperto la consultazione.
 - **OpenStreetMap**: essere citato come fonte e usato secondo le sue regole (licenza ODbL; per
   Nominatim, poche richieste e nessuna ricerca a ogni tasto premuto).
 
 **Precondizioni:** il promotore è autenticato (UC1).
 
-**Garanzia di successo:** la consultazione è salvata e aperta, visibile a tutti, con nome, descrizione,
-perimetro (aree escluse comprese), elementi esistenti, budget, scadenza, regione e anno del prezzario.
+**Garanzia di successo:** la consultazione è salvata e aperta, visibile a tutti, con il promotore, nome,
+descrizione, comune, perimetro (aree escluse comprese), elementi esistenti, budget, scadenza, regione e anno del
+prezzario.
 Il sistema conserva una propria copia di perimetro ed elementi: da qui in poi non chiede più nulla a
 OpenStreetMap.
 
@@ -121,7 +125,8 @@ OpenStreetMap.
 5. Il promotore sceglie lo spazio.
 6. Il sistema ottiene da OpenStreetMap il perimetro, le aree escluse e gli elementi esistenti, e li mostra
    sulla mappa con il numero di elementi per tipo.
-7. Il promotore conferma o corregge il nome, scrive la descrizione e inserisce budget e scadenza.
+7. Il promotore conferma o corregge il nome e il comune proposti dal sistema, scrive la descrizione e
+   inserisce budget e scadenza.
 8. Il sistema mostra il riepilogo, con la regione e l'anno del prezzario che saranno fissati.
 9. Il promotore conferma.
 10. Il sistema salva la consultazione e mostra la sua pagina.
@@ -291,7 +296,7 @@ conteggiati nel budget».
 
 **Parti interessate e interessi**
 
-- **Cittadino**: trovare le consultazioni che lo riguardano, confrontare le proposte e dire la sua.
+- **Cittadino**: trovare subito le consultazioni del suo comune, confrontare le proposte e dire la sua.
 - **Autore di una proposta**: ricevere valutazioni e commenti, al massimo una valutazione per persona.
 - **Promotore**: capire quali proposte sono preferite e perché.
 
@@ -304,11 +309,12 @@ valutazione media e il numero di valutazioni della proposta sono aggiornati.
 **Scenario principale di successo**
 
 1. Il cittadino apre l'elenco delle consultazioni.
-2. Il sistema mostra le consultazioni, ciascuna con nome dello spazio, comune, budget, scadenza e stato
-   (aperta o chiusa).
-3. Il cittadino filtra per comune e per stato e sceglie una consultazione.
-4. Il sistema mostra la consultazione: la mappa con perimetro, aree escluse ed elementi esistenti; budget e
-   scadenza; le proposte pubblicate, ciascuna con titolo, autore, costo, valutazione media e numero di
+2. Il sistema mostra le consultazioni aperte del comune del cittadino, ordinate per scadenza, ciascuna con
+   nome dello spazio, comune, promotore, budget e scadenza.
+3. Il cittadino, se vuole, cambia i filtri (comune, scelto dall'elenco, e stato aperta o chiusa) e sceglie
+   una consultazione.
+4. Il sistema mostra la consultazione: la mappa con perimetro, aree escluse ed elementi esistenti; il
+   promotore, il budget e la scadenza; le proposte pubblicate, ciascuna con titolo, autore, costo, valutazione media e numero di
    valutazioni.
 5. Il cittadino filtra le proposte per costo (fino a un importo), le ordina per valutazione media, costo o
    data, e ne apre una.
@@ -324,6 +330,10 @@ valutazione media e il numero di valutazioni della proposta sono aggiornati.
 
 **Estensioni**
 
+- **2a. Il cittadino non è autenticato, o non ha indicato un comune:**
+  1. Il sistema mostra tutte le consultazioni aperte, ordinate per scadenza.
+- **2b. Nel comune del cittadino non ci sono consultazioni aperte:**
+  1. Il sistema lo dice e mostra le consultazioni aperte degli altri comuni, ordinate per scadenza.
 - **3a. Nessuna consultazione corrisponde ai filtri:**
   1. Il sistema lo dice; il cittadino cambia i filtri.
 - **4a. La consultazione non ha proposte:**

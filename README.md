@@ -29,7 +29,7 @@ Tutta la documentazione è nella cartella [`docs/`](docs/README.md).
 ```
 placecraft/
 ├─ docs/                 documentazione del progetto (Markdown)
-├─ data/                 il prezzario estratto e il catalogo degli elementi (JSON)
+├─ data/                 il prezzario estratto, il catalogo degli elementi, i comuni d'Abruzzo (JSON)
 ├─ scripts/              script di supporto, non fanno parte dell'app
 ├─ supabase/migrations/  lo schema del database e le policy, in SQL
 └─ (src/, package.json…  l'app React, generata con Vite)
@@ -56,4 +56,5 @@ fin dallo sviluppo, Vercel.
 Mappe e dati geografici © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL);
 foto da Wikimedia Commons con autore e licenza indicati nell'app; prezzi dal Prezzario della Regione
 Abruzzo 2026 (DGR n. 434/2026), pubblicato come dato aperto ai sensi del D.Lgs. 36/2023, All. I.14;
-i costi mostrati sono stime indicative, IVA esclusa. Dettagli in [docs/06-fonti-dati.md](docs/06-fonti-dati.md).
+i costi mostrati sono stime indicative, IVA esclusa. Elenco dei comuni: ISTAT, 21/02/2026, licenza
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it); estratti i comuni d'Abruzzo. Dettagli in [docs/06-fonti-dati.md](docs/06-fonti-dati.md).

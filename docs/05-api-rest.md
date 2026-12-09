@@ -11,6 +11,7 @@ proposte pubblicate).
 | `GET /rest/v1/proposte?consultazione_id=eq.ID&stato=eq.pubblicata` | le proposte pubblicate di una consultazione |
 | `GET /rest/v1/elementi_proposta?proposta_id=eq.ID` | gli elementi di una proposta, con posizione e tipo |
 | `GET /rest/v1/tipi_elemento` | il catalogo |
+| `GET /rest/v1/comuni?order=nome` | l'elenco dei comuni d'Abruzzo |
 | `GET /rest/v1/voci_prezzario?codice=like.ABR26_U.06*` | le voci del prezzario caricate |
 
 I nomi delle tabelle sono provvisori.

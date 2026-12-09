@@ -7,6 +7,7 @@
 | **Wikidata** (estensione) | descrizione e foto (proprietà P18) | alla visualizzazione o all'apertura | — |
 | **Wikimedia Commons** (estensione) | autore e licenza della foto | idem | l'autore arriva come HTML: ridurlo a testo (DOMParser), mai inserirlo come HTML |
 | **Tile della mappa** | OpenFreeMap | sempre | — |
+| **Elenco dei comuni italiani** (ISTAT) | codice, nome e provincia dei comuni d'Abruzzo | importato una volta nel database | file `Elenco-comuni-italiani.xlsx`, aggiornato al 21/02/2026, dal link permanente della pagina ISTAT «Codici dei comuni, delle province e delle regioni». Verifica del 09/12: i comuni d'Abruzzo (codice regione `13`) sono 305 (AQ 108, CH 104, TE 47, PE 46); nessuno ha un nome in altra lingua. Il comune di una consultazione si ricava dall'indirizzo di Nominatim (`city`, `town` o `village`) confrontandolo con i nomi dell'elenco, e il promotore lo conferma (UC2, passo 7) |
 | **Prezzario Regione Abruzzo 2026** | codici e prezzi ufficiali | importato una volta nel database | DGR n. 434 del 22/07/2026, BURAT Ordinario n. 31 del 05/08/2026; solo PDF. Capitoli U.06 (arredo urbano), U.07 (opere a verde), EL.65 (illuminazione pubblica): 490 voci. Nei file JSON i codici hanno il prefisso della regione e dell'anno, come nel PDF: `ABR26_U.06.10.170.10` |
 
 Tutte le API sono state provate dal browser, senza problemi di CORS.
@@ -20,6 +21,7 @@ Tutte le API sono state provate dal browser, senza problemi di CORS.
   via Wikimedia Commons»).
 - **Tile della mappa**: l'attribuzione richiesta da OpenFreeMap (insieme a quella di OpenStreetMap).
 - **Prezzario**: citare la fonte (Regione Abruzzo, DGR n. 434/2026) nel computo metrico.
+- **Elenco dei comuni (ISTAT)**: licenza Creative Commons Attribuzione 4.0 (note legali del sito ISTAT, verificate il 09/12/2026: «Salvo diversa indicazione, tutti i contenuti pubblicati su questo sito sono soggetti alla licenza Creative Commons – Attribuzione – versione 4.0»). La licenza chiede la menzione della fonte, un link alla licenza e l'indicazione delle modifiche. Testo da mostrare (per esempio nella pagina delle informazioni o accanto all'elenco): «Elenco dei comuni: ISTAT, 21/02/2026, CC BY 4.0; estratti i comuni d'Abruzzo».
 
 ### Condizioni di riuso del prezzario (rilievo del professore: verificare e citare)
 
@@ -75,6 +77,8 @@ gli allegati sono sul BURAT Ordinario n. 31 del 05/08/2026.
   Richiede `npm install --save-dev pdfjs-dist`; i PDF vanno in `data/prezzari-pdf/`, esclusa dal repository.
 - `data/prezzario_abruzzo_2026_arredo_verde_illuminazione.json`: le 490 voci estratte.
 - `data/catalogo.json`: i tipi di elemento del catalogo e le loro composizioni (voci e quantità).
+- `data/comuni_abruzzo.json`: i 305 comuni d'Abruzzo (codice ISTAT, nome, sigla della provincia), estratti
+  dall'elenco ISTAT; in cima la fonte e i codici della regione (`13` per l'ISTAT, `IT-65` per Nominatim).
 
 ## Estendere ad altre regioni
 

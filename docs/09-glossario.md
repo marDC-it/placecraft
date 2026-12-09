@@ -11,17 +11,18 @@ nell'interfaccia si usano con questo significato.
 | **Catalogo** | l'elenco dei tipi di elemento che si possono aggiungere a una proposta: albero, panchina, cestino, fontanella, rastrelliera, tavolo da pic-nic, lampione, area giochi |
 | **Cittadino** | chiunque usi Placecraft. Per leggere consultazioni e proposte non deve autenticarsi; per proporre, valutare e commentare sì |
 | **Commento** | un testo scritto da un cittadino su una proposta pubblicata. L'autore può modificarlo o eliminarlo finché la consultazione è aperta |
+| **Comune** | uno dei 305 comuni d'Abruzzo dell'elenco ISTAT. Ogni consultazione è in un comune; ogni cittadino può indicare **il suo comune**, di cui la home gli mostra le consultazioni aperte |
 | **Composizione** | le voci del prezzario, con le quantità, che formano un tipo di elemento (per esempio un cestino è composto dal cestino e dal palo di sostegno) |
 | **Computo metrico** | l'elenco delle voci del prezzario usate da una proposta, con quantità, prezzi e totale. Rimozioni e spostamenti vi compaiono con la nota «non conteggiati nel budget» |
 | **Consultazione** | l'invito, aperto da un promotore, a proporre come sistemare uno spazio pubblico reale entro un budget e una scadenza. È **aperta** fino alla scadenza, poi **chiusa** |
 | **Costo** | la somma dei prezzi delle voci degli elementi aggiunti da una proposta, calcolata sul prezzario della consultazione. È una stima indicativa, IVA esclusa |
 | **Elemento esistente** | un elemento già presente nello spazio quando la consultazione viene aperta (da OpenStreetMap). Una proposta può spostarlo o rimuoverlo |
 | **Elemento nuovo** | un elemento del catalogo aggiunto da una proposta. È l'unico che ha un costo |
-| **Estensione** | (1) una funzionalità prevista dopo il nucleo, numerata E1–E12; (2) in un caso d'uso, uno scenario alternativo agganciato a un passo dello scenario principale (`4a`, `*a`) |
+| **Estensione** | (1) una funzionalità prevista dopo il nucleo, numerata E1–E13; (2) in un caso d'uso, uno scenario alternativo agganciato a un passo dello scenario principale (`4a`, `*a`) |
 | **Nucleo** | il primo incremento di Placecraft: i casi d'uso UC1–UC4 |
 | **Perimetro** | il confine dello spazio della consultazione, ricavato da OpenStreetMap. Gli elementi di una proposta pubblicata devono stare dentro il perimetro e fuori dalle aree escluse |
 | **Prezzario** | l'elenco ufficiale dei prezzi delle opere pubbliche pubblicato da una regione per un anno (per ora il Prezzario Regione Abruzzo 2026). Una consultazione usa sempre il prezzario della regione e dell'anno fissati alla sua apertura |
-| **Promotore** | chi apre le consultazioni: un Comune, un'associazione, un comitato di quartiere. È un cittadino abilitato a mano |
+| **Promotore** | chi apre le consultazioni: un Comune, un'associazione, un comitato di quartiere. È un cittadino abilitato a mano; il suo nome pubblico compare sulle consultazioni che apre. Può aprire consultazioni in qualunque comune d'Abruzzo |
 | **Proposta** | il disegno di un cittadino per lo spazio di una consultazione: elementi aggiunti, spostati e rimossi, con titolo e descrizione. Prima è una bozza; una volta pubblicata è visibile a tutti e non si modifica né si elimina più |
 | **Pubblicazione** | il passaggio di una proposta da bozza a pubblica. Riesce solo se il costo non supera il budget e ogni elemento sta nel perimetro |
 | **Spazio** | il luogo pubblico reale oggetto di una consultazione: un parco, un giardino o una piazza |

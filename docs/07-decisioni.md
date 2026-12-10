@@ -12,7 +12,7 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | Autenticazione piccola, niente ruoli | email e password (più il nome da mostrare); `is_promoter` in `profiles`, impostato a mano, letto dalle policy |
 | Riuso del prezzario | verificato il 25/11: dato aperto per D.Lgs. 36/2023, All. I.14; fonte citata ([06](06-fonti-dati.md)) |
 | API: solo quelle di PostgREST | [05](05-api-rest.md) riscritto; nessuna funzione RPC: costo e sintesi nel front end |
-| **Condizione**: nucleo separato dalle estensioni nei requisiti del 15/12 | divisione fatta in [02](02-requisiti-e-casi-d-uso.md) e nella proposta definitiva (25/11); documento dei requisiti da scrivere |
+| **Condizione**: nucleo separato dalle estensioni nei requisiti del 15/12 | divisione fatta in [02](02-requisiti-e-casi-d-uso.md) e nella proposta definitiva (25/11); casi d'uso riscritti il 09/12, requisiti non funzionali aggiunti il 10/12; mancano i mockup |
 
 ## Decisioni prese
 
@@ -22,6 +22,10 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | 20/11/2026 | Demo sull'Aquila, funziona in tutto l'Abruzzo, estendibile ad altre regioni | dati OSM ovunque; prezzario per regione |
 | 20/11/2026 | Il budget lo fissa il promotore; il cittadino sceglie che cosa e dove | — |
 | 20/11/2026 | Voto all'intera proposta | — |
+| 20/11/2026 | Una proposta pubblicata non si modifica: si rielabora | voti e commenti si riferiscono a quel disegno |
+| 20/11/2026 | La validità di una proposta la controlla il database (`valida_proposta`) | il client si può falsificare; le policy vedono una riga alla volta |
+| 20/11/2026 | Prezzi dal prezzario ufficiale, non indicativi | credibilità del computo |
+| 20/11/2026 | Script di estrazione del prezzario in JavaScript | coerenza con le tecnologie del corso |
 | 25/11/2026 | Commento sulla proposta nel nucleo; commento ancorato a un elemento come estensione | condizione del professore |
 | 25/11/2026 | Annulla/ripeti fra le estensioni | il professore lo cita fra le cose che allargano il perimetro |
 | 25/11/2026 | Nessuna funzione RPC; costo e sintesi calcolati nel front end | rilievo sulle API; più lavoro sugli argomenti del corso |
@@ -50,21 +54,25 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | 10/12/2026 | Il nome si chiede alla registrazione, è obbligatorio ed è l'unico dato mostrato agli altri (mai l'email); il cittadino lo cambia dall'account, il promotore no (UC1) | proposte, commenti e consultazioni devono mostrare un autore; il nome pubblico di un promotore è ciò che garantisce chi ha aperto la consultazione, e non deve poter diventare quello di un altro ente |
 | 10/12/2026 | Il profilo lo crea un trigger alla registrazione (`handle_new_user`), che legge nome e comune passati con la registrazione ([03](03-modello-dati.md)) | è la soluzione indicata da Supabase; funziona anche con la conferma dell'email attiva, quando il browser non ha ancora una sessione e non potrebbe inserire la riga; un account non resta mai senza profilo |
 | 10/12/2026 | Il comune di un utente è leggibile da tutti, come il nome | non è un dato riservato; tiene semplici le policy di lettura |
-| 20/11/2026 | Una proposta pubblicata non si modifica: si rielabora | voti e commenti si riferiscono a quel disegno |
-| 20/11/2026 | La validità di una proposta la controlla il database (`valida_proposta`) | il client si può falsificare; le policy vedono una riga alla volta |
-| 20/11/2026 | Prezzi dal prezzario ufficiale, non indicativi | credibilità del computo |
-| 20/11/2026 | Script di estrazione del prezzario in JavaScript | coerenza con le tecnologie del corso |
+| 10/12/2026 | Requisiti non funzionali come ultima sezione di [02](02-requisiti-e-casi-d-uso.md), secondo FURPS+: regole di dominio (BR-01…BR-12), usabilità, affidabilità e sicurezza, prestazioni, supportabilità, vincoli, interfacce, aspetti legali e operativi; ogni requisito con identificatore, fonte e, dove serve, un valore misurabile | il professore chiede i requisiti non funzionali per il 15/12; un solo documento da consegnare; identificatori per poterli citare dalle schede e dal codice |
+| 10/12/2026 | I «Requisiti speciali» delle schede e le «Regole comuni» sono stati spostati nei requisiti non funzionali; nelle schede restano i riferimenti (`BR-…`, `RNF-…`) | ogni requisito scritto in un solo posto, senza doppioni |
+| 10/12/2026 | Lo stato di una consultazione (aperta o chiusa) non si salva: si ricava dalla scadenza (BR-01, RNF-R04); tolta la colonna `stato` da `consultazioni` ([03](03-modello-dati.md), [05](05-api-rest.md)) | la consultazione si chiude da sé alla scadenza (decisione del 25/11): una colonna salvata non cambierebbe senza un processo programmato, che non abbiamo |
+| 10/12/2026 | Schede dei casi d'uso completate con la garanzia minima (UC2, UC3, UC4); UC2: il passo 8 valida i dati, nuove estensioni 10b (promotore non più abilitato) e \*b (sessione scaduta); UC3: precondizione senza riferimenti alla pagina, estensione 1b riscritta; UC4: garanzia di successo valida anche per chi legge soltanto | formato di Cockburn completo; ogni caso d'uso dice anche che cosa garantisce quando non va a buon fine |
+| 10/12/2026 | Il nome e il comune di un utente sono pubblici, e la registrazione lo dice prima che vengano inseriti (RNF-L05) | coerenza con la decisione del 10/12 sul comune leggibile da tutti; trasparenza verso chi si registra |
+| 10/12/2026 | Le questioni da decidere, quelle da verificare e le possibili aggiunte future stanno in un file a parte, [10](10-da-decidere.md), non nei requisiti | i requisiti dicono che cosa farà il sistema; le domande ancora aperte, in un solo posto, sono più facili da seguire per tutto il gruppo |
+| 10/12/2026 | La conferma dell'email alla registrazione non è nel nucleo: è una possibile aggiunta ([10](10-da-decidere.md)) | non serve per l'esame; con il servizio email integrato di Supabase impedirebbe di registrarsi a chi non è nel team (RNF-C07) |
+| 10/12/2026 | Le estensioni E1–E13 restano un elenco: non diciamo ancora a quale caso d'uso si agganciano né se diventeranno casi d'uso a sé | si decide quando si affronta ciascuna estensione, applicando gli stessi test usati per il nucleo (obiettivo dell'utente, dimensione) |
 
 ## Punti aperti
 
-- [ ] Requisiti del 15 dicembre con nucleo ed estensioni — casi d'uso riscritti il 09/12; mancano specifica supplementare (FURPS+) e mockup
-- [ ] Come `valida_proposta` comunica il motivo del rifiuto, da tradurre in messaggi (UC3 10c)
+Le questioni ancora da decidere, quelle da verificare e le possibili aggiunte future sono raccolte in
+[10-da-decidere.md](10-da-decidere.md). Quando una questione si decide, la decisione va nella tabella
+qui sopra e la questione si toglie da 10.
+
+Risolti:
+
 - [x] Licenza del prezzario (25/11, vedi [06](06-fonti-dati.md)); conferma della Regione solo se la chiede il professore
 - [x] Annulla/ripeti e Wikidata/Commons fra le estensioni (25/11)
 - [x] Una proposta pubblicata non si elimina; ritiro come estensione E3 (25/11)
 - [x] Rimozioni e spostamenti di elementi esistenti: costo zero, fuori budget (25/11)
-- [ ] Esclusioni da mostrare nel computo (es. allaccio idrico, pavimentazione antitrauma)
-- [ ] Voce U.07.10.440: include la messa a dimora?
-- [ ] `fetch` a mano o supabase-js in `src/api.js`
-- [ ] Un progetto Supabase condiviso per lo sviluppo, o uno per ciascuno
-- [ ] Interesse per la CINI: conferma dell'ateneo (manifestazione d'interesse entro il 27/03/2027)
+- [x] Requisiti non funzionali per la consegna del 15/12: aggiunti in [02](02-requisiti-e-casi-d-uso.md) (10/12)

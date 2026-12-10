@@ -1,27 +1,32 @@
 # 06 · Fonti dei dati
 
+I requisiti che derivano da queste fonti (interfacce, attribuzioni, licenze: `RNF-I…`, `RNF-L…`) sono in
+[02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
+
 | Fonte | Che cosa dà | Quando si chiama | Note verificate |
 |---|---|---|---|
 | **Overpass** (OpenStreetMap) | perimetro dello spazio (con le aree escluse) ed elementi esistenti | solo all'apertura di una consultazione (UC2, passo 6); il risultato è copiato nel database; il perimetro è valido solo se è un poligono | i parchi dell'Aquila sono mappati con perimetro ed elementi; le relazioni multipoligono hanno tratti esterni non in ordine e aree interne: serve `osmtogeojson` |
-| **Nominatim** | trovare lo spazio per nome | all'apertura (UC2, passo 4) | parametri `format=jsonv2`, `addressdetails=1`, `countrycodes=it`, `limit=40`; si tengono i risultati con `osm_type` `way` o `relation`, di tipo parco (`leisure=park`), giardino (`leisure=garden`, `natural=garden`) o piazza (`place=square`, `highway=pedestrian`), con `address["ISO3166-2-lvl4"]` di una regione con prezzario (`IT-65` per l'Abruzzo); per ogni risultato si mostrano comune (`city`, `town` o `village`) e provincia (`county`). Lo stesso nome compare in comuni diversi: il promotore sceglie da una lista. Verifiche del 09/12: la regione è nel campo `address["ISO3166-2-lvl4"]` (L'Aquila e Chieti `IT-65`, Roma `IT-62`), presente in tutti i risultati provati; il limite predefinito è 10 risultati («Villa Comunale» ne dà 10 in cinque regioni); il servizio pubblico a volte risponde con un errore 503 per sovraccarico |
+| **Nominatim** | trovare lo spazio per nome | all'apertura (UC2, passo 4) | parametri `format=jsonv2`, `addressdetails=1`, `countrycodes=it`, `limit=40`; si tengono i risultati con `osm_type` `way` o `relation`, di tipo parco (`leisure=park`), giardino (`leisure=garden`, `natural=garden`) o piazza (`place=square`, `highway=pedestrian`), con `address["ISO3166-2-lvl4"]` di una regione con prezzario (`IT-65` per l'Abruzzo); per ogni risultato si mostrano comune (`city`, `town` o `village`) e provincia (`county`). Lo stesso nome compare in comuni diversi: il promotore sceglie da una lista. Verifiche del 09/12: la regione è nel campo `address["ISO3166-2-lvl4"]` (L'Aquila e Chieti `IT-65`, Roma `IT-62`), presente in tutti i risultati provati; il limite predefinito è 10 risultati («Villa Comunale» ne dà 10 in cinque regioni); il servizio pubblico a volte risponde con un errore 503 per sovraccarico (RNF-P04). **Policy d'uso del servizio pubblico** (RNF-I02): al massimo una richiesta al secondo per l'intera applicazione, nessuna ricerca automatica mentre si digita, richieste che identificano l'applicazione, attribuzione di OpenStreetMap anche sui risultati |
 | **Wikidata** (estensione) | descrizione e foto (proprietà P18) | alla visualizzazione o all'apertura | — |
 | **Wikimedia Commons** (estensione) | autore e licenza della foto | idem | l'autore arriva come HTML: ridurlo a testo (DOMParser), mai inserirlo come HTML |
-| **Tile della mappa** | OpenFreeMap | sempre | — |
-| **Elenco dei comuni italiani** (ISTAT) | codice, nome e provincia dei comuni d'Abruzzo | importato una volta nel database | file `Elenco-comuni-italiani.xlsx`, aggiornato al 21/02/2026, dal link permanente della pagina ISTAT «Codici dei comuni, delle province e delle regioni». Verifica del 09/12: i comuni d'Abruzzo (codice regione `13`) sono 305 (AQ 108, CH 104, TE 47, PE 46); nessuno ha un nome in altra lingua. Il comune di una consultazione si ricava dall'indirizzo di Nominatim (`city`, `town` o `village`) confrontandolo con i nomi dell'elenco, e il promotore lo conferma (UC2, passo 7) |
+| **Tile della mappa** | OpenFreeMap | sempre | attribuzione obbligatoria (RNF-L02); da verificare il testo esatto con la libreria di mappa che sceglieremo |
+| **Elenco dei comuni italiani** (ISTAT) | codice, nome e provincia dei comuni d'Abruzzo | importato una volta nel database | file `Elenco-comuni-italiani.xlsx`, aggiornato al 21/02/2026, dal link permanente della pagina ISTAT «Codici dei comuni, delle province e delle regioni». Verifica del 09/12: i comuni d'Abruzzo (codice regione `13`) sono 305 (AQ 108, CH 104, TE 47, PE 46); nessuno ha un nome in altra lingua. Il comune di una consultazione si ricava dall'indirizzo di Nominatim (`city`, `town` o `village`) confrontandolo con i nomi dell'elenco, e il promotore lo conferma (UC2, passo 7; BR-12). Nel confronto attenzione alle varianti di scrittura (apostrofo tipografico o dritto, es. «L’Aquila» e «L'Aquila»; maiuscole) |
 | **Prezzario Regione Abruzzo 2026** | codici e prezzi ufficiali | importato una volta nel database | DGR n. 434 del 22/07/2026, BURAT Ordinario n. 31 del 05/08/2026; solo PDF. Capitoli U.06 (arredo urbano), U.07 (opere a verde), EL.65 (illuminazione pubblica): 490 voci. Nei file JSON i codici hanno il prefisso della regione e dell'anno, come nel PDF: `ABR26_U.06.10.170.10` |
 
 Tutte le API sono state provate dal browser, senza problemi di CORS.
 
 ## Licenze e attribuzioni da mostrare nell'app
 
-- **OpenStreetMap**: dati sotto licenza ODbL. Sulla mappa va la scritta «© OpenStreetMap contributors»
-  con il link a `openstreetmap.org/copyright`. Vale anche per perimetri ed elementi copiati nel nostro
-  database.
+- **OpenStreetMap**: dati sotto licenza ODbL. Sulla mappa, e sulla lista dei risultati della ricerca
+  con Nominatim, va la scritta «© OpenStreetMap contributors» con il link a
+  `openstreetmap.org/copyright`. Vale anche per perimetri ed elementi copiati nel nostro database
+  (RNF-L01).
 - **Wikimedia Commons**: ogni foto va mostrata con autore e licenza (es. «Foto: Pietro, CC BY-SA 4.0,
   via Wikimedia Commons»).
-- **Tile della mappa**: l'attribuzione richiesta da OpenFreeMap (insieme a quella di OpenStreetMap).
-- **Prezzario**: citare la fonte (Regione Abruzzo, DGR n. 434/2026) nel computo metrico.
-- **Elenco dei comuni (ISTAT)**: licenza Creative Commons Attribuzione 4.0 (note legali del sito ISTAT, verificate il 09/12/2026: «Salvo diversa indicazione, tutti i contenuti pubblicati su questo sito sono soggetti alla licenza Creative Commons – Attribuzione – versione 4.0»). La licenza chiede la menzione della fonte, un link alla licenza e l'indicazione delle modifiche. Testo da mostrare (per esempio nella pagina delle informazioni o accanto all'elenco): «Elenco dei comuni: ISTAT, 21/02/2026, CC BY 4.0; estratti i comuni d'Abruzzo».
+- **Tile della mappa**: l'attribuzione richiesta da OpenFreeMap (insieme a quella di OpenStreetMap)
+  (RNF-L02).
+- **Prezzario**: citare la fonte (Regione Abruzzo, DGR n. 434/2026) nel computo metrico (RNF-L03).
+- **Elenco dei comuni (ISTAT)**: licenza Creative Commons Attribuzione 4.0 (note legali del sito ISTAT, verificate il 09/12/2026: «Salvo diversa indicazione, tutti i contenuti pubblicati su questo sito sono soggetti alla licenza Creative Commons – Attribuzione – versione 4.0»). La licenza chiede la menzione della fonte, un link alla licenza e l'indicazione delle modifiche. Testo da mostrare (per esempio nella pagina delle informazioni o accanto all'elenco): «Elenco dei comuni: ISTAT, 21/02/2026, CC BY 4.0; estratti i comuni d'Abruzzo» (RNF-L04).
 
 ### Condizioni di riuso del prezzario (rilievo del professore: verificare e citare)
 

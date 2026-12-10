@@ -16,6 +16,7 @@ Strumento usato finora: Claude.
 | nov 2026 | prima stesura di questa documentazione e del repository |
 | 25/11/2026 | ricerca sulle condizioni di riuso del prezzario |
 | 09/12/2026 | revisione dei casi d'uso: raggruppamento in tre obiettivi, schede fully dressed, diagramma UML, stile a scatola nera; verifica della coerenza del repository; glossario; `data/comuni_abruzzo.json` estratto dall'elenco ISTAT (generato) |
+| 10/12/2026 | come raccogliere il nome alla registrazione con Supabase: dati aggiuntivi della registrazione e trigger `handle_new_user` (schema dalla documentazione di Supabase), permessi per colonna su `profiles`; aggiornamento di UC1 e dei documenti collegati |
 
 ## Dove l'assistente ha sbagliato, e come ce ne siamo accorti
 

@@ -9,7 +9,7 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 |---|---|
 | Perimetro molto ampio | requisiti divisi in nucleo ed estensioni ([02](02-requisiti-e-casi-d-uso.md)) |
 | `valida_proposta` esiste solo su Supabase | Supabase da subito, niente json-server |
-| Autenticazione piccola, niente ruoli | email e password; `is_promoter` in `profiles`, impostato a mano, letto dalle policy |
+| Autenticazione piccola, niente ruoli | email e password (più il nome da mostrare); `is_promoter` in `profiles`, impostato a mano, letto dalle policy |
 | Riuso del prezzario | verificato il 25/11: dato aperto per D.Lgs. 36/2023, All. I.14; fonte citata ([06](06-fonti-dati.md)) |
 | API: solo quelle di PostgREST | [05](05-api-rest.md) riscritto; nessuna funzione RPC: costo e sintesi nel front end |
 | **Condizione**: nucleo separato dalle estensioni nei requisiti del 15/12 | divisione fatta in [02](02-requisiti-e-casi-d-uso.md) e nella proposta definitiva (25/11); documento dei requisiti da scrivere |
@@ -47,6 +47,9 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | 09/12/2026 | Home personalizzata: il cittadino indica alla registrazione «il suo comune» (facoltativo) e la home mostra le consultazioni aperte di quel comune; senza comune, tutte le aperte per scadenza; il comune si cambia dall'account, già nel nucleo (UC1, UC4 2a-2b) | il cittadino trova subito ciò che lo riguarda; con i filtri vede il resto |
 | 09/12/2026 | Comuni scelti da un elenco: i 305 comuni d'Abruzzo dall'elenco ISTAT (CC BY 4.0), in `data/comuni_abruzzo.json`; il comune di una consultazione lo propone il sistema e lo conferma il promotore (UC2, passo 7) | nomi scritti sempre allo stesso modo; il filtro confronta codici, non testi |
 | 09/12/2026 | Nessun vincolo fra promotore e comune: la consultazione mostra chi l'ha promossa (UC4, passi 2 e 4); il vincolo è l'estensione E13 | i promotori sono abilitati a mano; un'associazione o un comitato può operare in più comuni; un vincolo richiederebbe di gestire per ogni promotore i comuni assegnati |
+| 10/12/2026 | Il nome si chiede alla registrazione, è obbligatorio ed è l'unico dato mostrato agli altri (mai l'email); il cittadino lo cambia dall'account, il promotore no (UC1) | proposte, commenti e consultazioni devono mostrare un autore; il nome pubblico di un promotore è ciò che garantisce chi ha aperto la consultazione, e non deve poter diventare quello di un altro ente |
+| 10/12/2026 | Il profilo lo crea un trigger alla registrazione (`handle_new_user`), che legge nome e comune passati con la registrazione ([03](03-modello-dati.md)) | è la soluzione indicata da Supabase; funziona anche con la conferma dell'email attiva, quando il browser non ha ancora una sessione e non potrebbe inserire la riga; un account non resta mai senza profilo |
+| 10/12/2026 | Il comune di un utente è leggibile da tutti, come il nome | non è un dato riservato; tiene semplici le policy di lettura |
 | 20/11/2026 | Una proposta pubblicata non si modifica: si rielabora | voti e commenti si riferiscono a quel disegno |
 | 20/11/2026 | La validità di una proposta la controlla il database (`valida_proposta`) | il client si può falsificare; le policy vedono una riga alla volta |
 | 20/11/2026 | Prezzi dal prezzario ufficiale, non indicativi | credibilità del computo |

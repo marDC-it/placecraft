@@ -20,12 +20,12 @@
 | `/proposte/:id` | dettaglio di una proposta |
 | `/proposte/:id/rielabora` | editor, rielaborazione (estensione) |
 | `/nuova` | apertura di una consultazione (promotore) |
-| `/account` | il proprio comune (cambiarlo o toglierlo) |
+| `/account` | il proprio nome (non per un promotore) e il proprio comune (cambiarlo o toglierlo) |
 | `/profilo` | il proprio profilo (estensione) |
 
 ## Stato
 
-- **Stato dell'applicazione** (Context): utente corrente (`AuthProvider`), con `is_promoter` e il comune letti dalla tabella `profiles`. Se l'URL della home non ha filtri, il filtro iniziale è il comune dell'utente (o nessun comune), con le sole consultazioni aperte.
+- **Stato dell'applicazione** (Context): utente corrente (`AuthProvider`), con nome, `is_promoter` e comune letti dalla tabella `profiles` e aggiornati dopo una modifica dall'account. Se l'URL della home non ha filtri, il filtro iniziale è il comune dell'utente (o nessun comune), con le sole consultazioni aperte.
 - **Stato del componente**: l'editor (`useReducer`), i filtri (nell'URL, non nello stato).
 - **Stato derivato** (calcolato, non salvato): costo, avvisi, computo metrico, media delle valutazioni; nelle estensioni anche le differenze tra originale e rielaborazione e la sintesi per il promotore.
 
@@ -36,5 +36,6 @@ costo da elementi → composizioni → voci del prezzario (regione e anno della 
 con PostGIS che ogni elemento stia nel perimetro, aree escluse comprese. Il browser fa lo stesso
 calcolo per la risposta immediata; il database è l'unico che conta.
 
-È l'unica funzione scritta da noi nel database: niente funzioni RPC. Il costo e la sintesi per il
+Accanto a `valida_proposta` c'è solo `handle_new_user`, il trigger che crea il profilo alla registrazione
+([03](03-modello-dati.md)). Sono due trigger: niente funzioni RPC. Il costo e la sintesi per il
 promotore si calcolano nel front end, a partire dai dati letti con PostgREST.

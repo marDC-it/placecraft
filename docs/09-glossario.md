@@ -19,6 +19,7 @@ nell'interfaccia si usano con questo significato.
 | **Elemento esistente** | un elemento già presente nello spazio quando la consultazione viene aperta (da OpenStreetMap). Una proposta può spostarlo o rimuoverlo |
 | **Elemento nuovo** | un elemento del catalogo aggiunto da una proposta. È l'unico che ha un costo |
 | **Estensione** | (1) una funzionalità prevista dopo il nucleo, numerata E1–E13; (2) in un caso d'uso, uno scenario alternativo agganciato a un passo dello scenario principale (`4a`, `*a`) |
+| **Nome** | il nome con cui un cittadino compare accanto alle sue proposte e ai suoi commenti; lo sceglie alla registrazione e può cambiarlo. Per un promotore è il nome pubblico (es. «Comune di Celano»), fissato all'abilitazione. L'email non è mai mostrata |
 | **Nucleo** | il primo incremento di Placecraft: i casi d'uso UC1–UC4 |
 | **Perimetro** | il confine dello spazio della consultazione, ricavato da OpenStreetMap. Gli elementi di una proposta pubblicata devono stare dentro il perimetro e fuori dalle aree escluse |
 | **Prezzario** | l'elenco ufficiale dei prezzi delle opere pubbliche pubblicato da una regione per un anno (per ora il Prezzario Regione Abruzzo 2026). Una consultazione usa sempre il prezzario della regione e dell'anno fissati alla sua apertura |

@@ -26,7 +26,7 @@ qualunque momento); al termine, se non è detto altro, lo scenario riprende dal 
 | Attore | Tipo | Chi è |
 |---|---|---|
 | **Cittadino** | primario | chiunque usi il sito. Per leggere non deve autenticarsi; per proporre, valutare e commentare sì (UC1) |
-| **Promotore** | primario | un cittadino riconosciuto come promotore (Comune, associazione, comitato di quartiere); l'abilitazione si fa a mano, senza un sistema di ruoli. Il suo nome pubblico (es. «Comune di Celano») compare sulle consultazioni che apre. Specializza Cittadino |
+| **Promotore** | primario | un cittadino riconosciuto come promotore (Comune, associazione, comitato di quartiere); l'abilitazione si fa a mano, senza un sistema di ruoli. Il suo nome pubblico (es. «Comune di Celano»), fissato all'abilitazione, compare sulle consultazioni che apre. Specializza Cittadino |
 | **OpenStreetMap** (Nominatim, Overpass) | di supporto | fornisce, in UC2, la ricerca dello spazio, il perimetro e gli elementi esistenti |
 
 Supabase (database, Auth, PostgREST) fa parte del sistema; il prezzario è un dato importato nel nostro
@@ -82,10 +82,14 @@ l'autenticazione (UC1), perché proposte, valutazioni e commenti richiedono un u
 ## UC1 · Autenticarsi (sotto-funzione, brief)
 
 Inclusa da UC2, UC3 e UC4 quando il cittadino deve essere riconosciuto. Il cittadino si **registra** con
-email e password e, se vuole, indica **il suo comune**, scelto dall'elenco dei comuni d'Abruzzo; oppure **accede** con le credenziali di un account esistente; il sistema lo riconosce e, se è un promotore, gli mostra anche le
-funzioni del promotore. In qualunque momento può **uscire**. Se le credenziali sono sbagliate, o l'email è già registrata, il
-sistema lo dice senza svuotare il modulo. Non c'è recupero della password. Una volta autenticato, il
-cittadino può cambiare o togliere il suo comune.
+**nome**, email e password e, se vuole, indica **il suo comune**, scelto dall'elenco dei comuni d'Abruzzo;
+oppure **accede** con le credenziali di un account esistente; il sistema lo riconosce e, se è un promotore,
+gli mostra anche le funzioni del promotore. Il nome è quello che gli altri vedono accanto alle sue proposte
+e ai suoi commenti; l'email non è mai mostrata. In qualunque momento può **uscire**. Se le credenziali
+sono sbagliate, l'email è già registrata o il nome manca, il sistema lo dice senza svuotare il modulo.
+Non c'è recupero della password. Una volta autenticato, il cittadino può cambiare il suo nome e cambiare
+o togliere il suo comune; un promotore cambia solo il comune, perché il suo nome pubblico è fissato
+all'abilitazione.
 
 ---
 

@@ -7,7 +7,7 @@
 
 | Entità | Che cos'è | Relazioni |
 |---|---|---|
-| **Utente** | account di Supabase Auth (`auth.users`); in `profiles` il nome (per un promotore, il nome pubblico mostrato sulle sue consultazioni, es. «Comune di Celano»), il campo **`is_promoter`** (boolean, impostato a mano) e il **comune** (facoltativo) | promuove consultazioni (se `is_promoter`); scrive proposte, valutazioni, commenti |
+| **Utente** | account di Supabase Auth (`auth.users`); in `profiles` il **nome** mostrato agli altri (obbligatorio; per un promotore, il nome pubblico mostrato sulle sue consultazioni, es. «Comune di Celano»), il campo **`is_promoter`** (boolean, impostato a mano) e il **comune** (facoltativo) | promuove consultazioni (se `is_promoter`); scrive proposte, valutazioni, commenti |
 | **Comune** | un comune d'Abruzzo dall'elenco ISTAT: codice ISTAT (chiave), nome, sigla della provincia; caricato una volta da `data/comuni_abruzzo.json` | scelto dagli utenti come «il tuo comune»; ogni consultazione è in un comune |
 | **Consultazione** | uno spazio reale: comune, perimetro (poligono PostGIS, con le aree escluse), budget, scadenza, stato, **regione e anno del prezzario**, fissati alla creazione | ha un promotore, un inventario, molte proposte |
 | **Tipo di elemento** | il catalogo: albero, panchina, cestino, fontanella, rastrelliera, tavolo pic-nic, lampione, area giochi | composto da voci del prezzario |
@@ -38,8 +38,11 @@
 | Un commento si modifica o elimina solo dal suo autore e a consultazione aperta | policy di `update` e `delete` su commenti |
 | Dopo la scadenza: niente pubblicazioni, valutazioni, commenti | policy: `now() < scadenza` della consultazione |
 | Il comune di un utente o di una consultazione è uno dei comuni dell'elenco | chiave esterna verso `comuni` |
-| Un utente cambia solo il proprio comune | policy di `update` su `profiles` (colonna `comune`) |
-| `is_promoter` non si modifica dall'app | `revoke update (is_promoter) on profiles from authenticated` |
+| Ogni account ha il suo profilo, con il nome dato alla registrazione | trigger **`handle_new_user`** su `auth.users`: crea la riga di `profiles` con nome e comune passati alla registrazione; `is_promoter` resta `false` |
+| Il nome non è vuoto | `check (length(trim(nome)) between 2 and 60)` |
+| Un utente modifica solo il proprio profilo, e solo nome e comune | policy di `update` su `profiles` (`id = auth.uid()`); `grant update (nome, comune) on profiles to authenticated`, nessun'altra colonna |
+| Un promotore non cambia il proprio nome | nella stessa policy, `with check`: `not is_promoter or nome = (select p.nome from profiles p where p.id = auth.uid())` |
+| `is_promoter` non si modifica dall'app | escluso dal `grant` qui sopra; lo impostiamo a mano, insieme al nome pubblico |
 | Bozze visibili solo all'autore | policy di `select` |
 | Una proposta pubblicata è dentro il budget e dentro il perimetro | **`valida_proposta`** (funzione del database): ricalcola il costo da composizioni e prezzario e controlla con `ST_Contains` ogni elemento, compresi gli esistenti spostati; nel costo entrano solo gli elementi `aggiunto` |
 

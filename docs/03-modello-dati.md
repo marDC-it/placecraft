@@ -8,9 +8,9 @@
 
 | Entità | Che cos'è | Relazioni |
 |---|---|---|
-| **Utente** | account di Supabase Auth (`auth.users`, dove resta l'email, mai esposta: RNF-R10); in `profiles` il **nome** mostrato agli altri (obbligatorio, BR-11; per un promotore, il nome dell'ente mostrato sulle sue consultazioni, es. «Comune di Celano», fissato all'abilitazione), il campo **`is_promoter`** (boolean, impostato a mano, BR-02) e il **comune** (facoltativo, BR-12) | promuove consultazioni (se `is_promoter`); scrive proposte, valutazioni, commenti |
+| **Utente** | account di Supabase Auth (`auth.users`, dove resta l'email, mai esposta: RNF-R09); in `profiles` il **nome** mostrato agli altri (obbligatorio, BR-11; per un promotore, il nome dell'ente mostrato sulle sue consultazioni, es. «Comune di Celano», fissato all'abilitazione), il campo **`is_promoter`** (boolean, impostato a mano, BR-02) e il **comune** (facoltativo, BR-12) | promuove consultazioni (se `is_promoter`); scrive proposte, valutazioni, commenti |
 | **Comune** | un comune d'Abruzzo dall'elenco ISTAT: codice ISTAT (chiave), nome, sigla della provincia; caricato una volta da `data/comuni_abruzzo.json` | scelto dagli utenti come «il tuo comune»; ogni consultazione è in un comune |
-| **Consultazione** | uno spazio reale: nome, descrizione, comune, perimetro (poligono PostGIS, con le aree escluse), budget, scadenza, **regione e anno del prezzario**, fissati alla creazione (BR-04). Lo stato (aperta o chiusa) **non si salva**: si ricava dalla scadenza (BR-01, RNF-R04) | ha un promotore, un inventario, molte proposte |
+| **Consultazione** | uno spazio reale: nome, descrizione, comune, perimetro (poligono PostGIS, con le aree escluse), budget, scadenza, **regione e anno del prezzario**, fissati alla creazione (BR-04). Lo stato (aperta o chiusa) **non si salva**: si ricava dalla scadenza (BR-01). Il campo **`completa`** (boolean, falso alla creazione) diventa vero quando perimetro ed elementi esistenti sono salvati (RNF-R04) | ha un promotore, un inventario, molte proposte |
 | **Tipo di elemento** | il catalogo: albero, panchina, cestino, fontanella, rastrelliera, tavolo pic-nic, lampione, area giochi | composto da voci del prezzario |
 | **Voce del prezzario** | codice, descrizione, unità, prezzo, regione, anno | entra nei tipi tramite la Composizione |
 | **Composizione** | quante unità di una voce servono per un tipo (es. cestino = 2 voci) | molti a molti tra tipo e voce, con quantità |
@@ -42,22 +42,18 @@ requisito in [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
 | Una valutazione si cambia o si ritira solo dal suo autore e a consultazione aperta | BR-10 | policy di `update` e `delete` sulle valutazioni |
 | Un commento si modifica o elimina solo dal suo autore e a consultazione aperta | BR-10 | policy di `update` e `delete` su commenti |
 | Dopo la scadenza: niente pubblicazioni, valutazioni, commenti | BR-01 | policy: `now() < scadenza` della consultazione |
-| Lo stato di una consultazione non si salva | BR-01, RNF-R04 | nessuna colonna `stato` in `consultazioni`: filtri e policy confrontano `scadenza` con l'ora corrente. (La colonna `stato` di `proposte`, bozza o pubblicata, resta: lì lo stato cambia per un'azione del cittadino, non per il tempo) |
+| Lo stato di una consultazione non si salva | BR-01 | nessuna colonna `stato` in `consultazioni`: filtri e policy confrontano `scadenza` con l'ora corrente. (La colonna `stato` di `proposte`, bozza o pubblicata, resta: lì lo stato cambia per un'azione del cittadino, non per il tempo) |
+| Una consultazione è visibile a tutti solo quando è completa | RNF-R04 | colonna `completa` (`default false`); policy di `select`: `completa or promotore = auth.uid()`; il promotore modifica solo `completa` della propria consultazione (`grant update (completa)`, policy `promotore = auth.uid()`). L'app la segna completa dopo aver salvato gli elementi esistenti; gli elenchi filtrano `completa = true` |
+| Il promotore non propone e non valuta nelle proprie consultazioni | BR-13 | policy di `insert` su proposte e valutazioni: la consultazione della proposta non ha `promotore = auth.uid()` |
 | Il comune di un utente o di una consultazione è uno dei comuni dell'elenco | BR-12 | chiave esterna verso `comuni` |
-| Ogni account ha il suo profilo, con il nome dato alla registrazione | RNF-R07 | trigger **`handle_new_user`** su `auth.users`: crea la riga di `profiles` con nome e comune passati alla registrazione; `is_promoter` resta `false` |
+| Ogni account ha il suo profilo, con il nome dato alla registrazione | RNF-R06 | trigger **`handle_new_user`** su `auth.users`: crea la riga di `profiles` con nome e comune passati alla registrazione; `is_promoter` resta `false` |
 | Il nome non è vuoto e non è troppo lungo | BR-11 | `check (length(trim(nome)) between 2 and 60)` |
 | Un utente modifica solo il proprio profilo, e solo nome e comune | BR-11, BR-12 | policy di `update` su `profiles` (`id = auth.uid()`); `grant update (nome, comune) on profiles to authenticated`, nessun'altra colonna |
-| Un promotore non cambia il proprio nome | BR-11, RNF-R11 | nella stessa policy, `with check`: `not is_promoter or nome = (select p.nome from profiles p where p.id = auth.uid())` (da provare con un test) |
-| `is_promoter` non si modifica dall'app | BR-02, RNF-R11 | escluso dal `grant` qui sopra; lo impostiamo a mano, insieme al nome dell'ente (RNF-O02) |
-| Una proposta pubblicata è dentro il budget e dentro il perimetro | BR-06, RNF-R02 | **`valida_proposta`** (trigger sul passaggio da bozza a pubblicata): ricalcola il costo da composizioni e prezzario e controlla con `ST_Contains` ogni elemento aggiunto o spostato, aree escluse comprese; nel costo entrano solo gli elementi `aggiunto` (BR-05) |
+| Un promotore non cambia il proprio nome | BR-11, RNF-R10 | nella stessa policy, `with check`: `not is_promoter or nome = (select p.nome from profiles p where p.id = auth.uid())` (da provare con un test) |
+| `is_promoter` non si modifica dall'app | BR-02, RNF-R10 | escluso dal `grant` qui sopra; lo impostiamo a mano, insieme al nome dell'ente (RNF-O02) |
+| Una proposta pubblicata è dentro il budget e dentro il perimetro | BR-06, RNF-R02 | **`valida_proposta`** (trigger sul passaggio da bozza a pubblicata): ricalcola il costo da composizioni e prezzario e controlla con `ST_Contains` ogni elemento aggiunto o spostato, aree escluse comprese; nel costo entrano solo gli elementi `aggiunto` (BR-05). Se rifiuta, solleva un errore con un codice (`fuori_budget`, `fuori_perimetro`) e i dettagli, che il front end traduce in un messaggio ([04](04-architettura.md)) |
 
 ## Decisioni aperte
 
 - Ritirare una proposta pubblicata (estensione E3): che cosa succede a valutazioni e commenti.
 - Voci da confermare nel PDF (es. U.07.10.440: include la messa a dimora?).
-- Come garantire che una consultazione non resti mai salvata a metà (RNF-R05): perimetro ed elementi
-  esistenti nella riga della consultazione; consultazione visibile solo quando gli elementi sono salvati;
-  oppure un terzo trigger, da motivare.
-- Regole ancora da decidere ([10](10-da-decidere.md)): il
-  promotore propone e valuta nelle proprie consultazioni? Si può aprire una seconda consultazione sullo
-  stesso spazio? Ciascuna, se adottata, diventa una policy o un vincolo in questa tabella.

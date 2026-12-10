@@ -4,14 +4,17 @@ Le API di Placecraft sono quelle che **Supabase genera automaticamente** dalle t
 del database (PostgREST). Non sono API progettate e scritte da noi: le documentiamo perché altri possano
 usarle, nient'altro. Con la chiave publishable, le policy mostrano solo i dati pubblici: consultazioni,
 proposte pubblicate con i loro elementi, valutazioni, commenti, nome e comune dei profili, catalogo,
-prezzario e comuni. Le bozze le vede solo il loro autore (BR-07); l'email non è mai esposta (RNF-R10).
+prezzario e comuni. Le bozze le vede solo il loro autore (BR-07); l'email non è mai esposta (RNF-R09).
 Le scritture richiedono un utente autenticato e passano dalle policy ([03](03-modello-dati.md)).
+
+Le chiamiamo con `fetch` da `src/api.js`. Ogni richiesta porta l'header `apikey` (la chiave publishable:
+quale progetto) e, da autenticati, `Authorization: Bearer <access_token>` (chi).
 
 ## Lettura
 
 | Metodo e percorso | Che cosa restituisce |
 |---|---|
-| `GET /rest/v1/consultazioni` | le consultazioni; filtri e ordinamenti dall'URL. Lo stato non è una colonna (BR-01, RNF-R04): le aperte sono quelle con la scadenza nel futuro, es. `?scadenza=gt.2026-12-10T10:00:00Z&order=scadenza` (l'istante è quello corrente, calcolato dal browser); le chiuse con `scadenza=lte.…`; per comune `&comune=eq.<codice ISTAT>` |
+| `GET /rest/v1/consultazioni` | le consultazioni; filtri e ordinamenti dall'URL. Lo stato non è una colonna (BR-01): le aperte sono quelle con la scadenza nel futuro, es. `?scadenza=gt.2026-12-10T10:00:00Z&order=scadenza` (l'istante è quello corrente, calcolato dal browser); le chiuse con `scadenza=lte.…`; per comune `&comune=eq.<codice ISTAT>`; sempre `&completa=eq.true` (RNF-R04) |
 | `GET /rest/v1/proposte?consultazione_id=eq.ID&stato=eq.pubblicata` | le proposte pubblicate di una consultazione |
 | `GET /rest/v1/elementi_proposta?proposta_id=eq.ID` | gli elementi di una proposta, con posizione e tipo |
 | `GET /rest/v1/valutazioni?proposta_id=eq.ID` | le valutazioni di una proposta; media e numero si calcolano nel front end |
@@ -25,15 +28,22 @@ Le scritture richiedono un utente autenticato e passano dalle policy ([03](03-mo
 
 | Metodo e percorso | Che cosa fa | Caso d'uso |
 |---|---|---|
-| `POST /rest/v1/consultazioni` (poi gli elementi esistenti) | apre una consultazione (solo un promotore, BR-02) | UC2 |
+| `POST /rest/v1/consultazioni`, poi `POST /rest/v1/elementi_esistenti`, poi `PATCH /rest/v1/consultazioni?id=eq.ID` con `completa` = `true` | apre una consultazione (solo un promotore, BR-02); finché manca l'ultimo passo non è visibile ai cittadini (RNF-R04) | UC2 |
 | `POST /rest/v1/proposte`, `POST /rest/v1/elementi_proposta` | crea la bozza e i suoi elementi | UC3 |
-| `PATCH /rest/v1/proposte?id=eq.ID` | modifica la bozza; con `stato` = `pubblicata` la pubblica, e il trigger `valida_proposta` la accetta o la rifiuta (BR-06) | UC3 |
+| `PATCH /rest/v1/proposte?id=eq.ID` | modifica la bozza; con `stato` = `pubblicata` la pubblica, e il trigger `valida_proposta` la accetta o la rifiuta (BR-06): in caso di rifiuto la risposta è 400, con il codice (`fuori_budget`, `fuori_perimetro`) in `message` e i dettagli in `details` | UC3 |
 | `DELETE /rest/v1/proposte?id=eq.ID` | elimina la bozza (solo una bozza, solo l'autore: BR-07, BR-08) | UC3 |
 | `POST`, `PATCH`, `DELETE /rest/v1/valutazioni` | dà, cambia, ritira una valutazione (BR-09, BR-10) | UC4 |
 | `POST`, `PATCH`, `DELETE /rest/v1/commenti` | scrive, modifica, elimina un commento (BR-10) | UC4 |
 | `PATCH /rest/v1/profiles?id=eq.ID` | cambia nome e comune del proprio profilo (BR-11, BR-12) | UC1 |
 
-Registrazione, accesso e uscita usano le API di autenticazione di Supabase (`/auth/v1/…`), non PostgREST.
+Registrazione, accesso e uscita usano le API di autenticazione di Supabase, non PostgREST:
+
+| Metodo e percorso | Che cosa fa |
+|---|---|
+| `POST /auth/v1/signup` | registra il cittadino: email, password e, in `data`, nome e comune, che il trigger `handle_new_user` copia in `profiles` |
+| `POST /auth/v1/token?grant_type=password` | accesso: restituisce `access_token` (valido un'ora), `refresh_token` e l'utente |
+| `POST /auth/v1/token?grant_type=refresh_token` | un nuovo `access_token` quando quello vecchio è scaduto |
+| `POST /auth/v1/logout` | uscita: il refresh token viene revocato |
 
 I nomi delle tabelle e delle colonne sono provvisori.
 

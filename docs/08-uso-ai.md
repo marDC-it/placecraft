@@ -52,7 +52,6 @@ Strumento usato finora: Claude.
 | Data | Che cosa | Che cosa abbiamo fatto |
 |---|---|---|
 | nov 2026 | Lo script di estrazione del prezzario | l'assistente ha controllato che le voci estratte (490) siano quante le righe di prezzo del PDF. _Da fare da noi: confrontare a campione codici e prezzi con il PDF._ |
-| 25/11/2026 | L'interpretazione di «formato open data» nell'All. I.14: è una questione giuridica | citiamo la norma da Normattiva; se il professore vuole una conferma ufficiale scriviamo alla Regione |
 | 25/11/2026 | Le note legali del sito del BURA: l'assistente non riusciva ad aprire la pagina | non bloccano la conclusione, che si basa sulla legge |
 | 09/12/2026 | `data/comuni_abruzzo.json`, estratto dall'assistente dal file ISTAT | l'assistente ha contato 305 comuni (108+104+47+46 per provincia); la licenza l'abbiamo letta noi nelle note legali dell'ISTAT. _Da fare da noi: confrontare a campione nomi e codici con il file ISTAT._ |
 | 10/12/2026 | Tre fatti citati nei requisiti non funzionali e nelle decisioni aperte: la policy d'uso di Nominatim (una richiesta al secondo, niente ricerca a ogni tasto, applicazione identificabile), la sospensione dei progetti Supabase del piano gratuito dopo una settimana di poca attività, i limiti del servizio email integrato di Supabase (consegna solo ai membri del team) | l'assistente li ha presi dalle pagine ufficiali (OSM Foundation, documentazione di Supabase). _Da fare da noi: rileggere quelle pagine prima della consegna._ |

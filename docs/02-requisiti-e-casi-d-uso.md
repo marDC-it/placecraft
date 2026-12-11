@@ -390,12 +390,11 @@ e il numero di valutazioni della proposta sono aggiornati.
 
 ## Requisiti non funzionali
 
-Raccoglie ciò che i casi d'uso non dicono (la *Specifica supplementare* del modello FURPS+): le
-**regole di dominio**, le **qualità** del sistema (usabilità, affidabilità, prestazioni, supportabilità)
+Raccoglie ciò che i casi d'uso non dicono (le *Supplementary Specifications* del modello FURPS+): le
+**regole di dominio** (Business Rules), le **qualità** del sistema (Usabilità, Affidabilità, Prestazioni, Supportabilità)
 e i **vincoli** (progettazione, interfacce con sistemi esterni, aspetti legali e operativi).
 
-Ogni requisito ha un identificatore e una **fonte**: un caso d'uso, il documento del professore
-(«Details on the final project», 4/11/2026), una lezione del corso o un nostro documento. Per le regole
+Ogni requisito ha un identificatore e una **fonte**: un caso d'uso, il documento «Details on the final project» (4/11/2026), una lezione del corso o un nostro documento. Per le regole
 di dominio la colonna «Variabilità» dice quanto è probabile che la regola cambi, e con quale estensione.
 
 | Prefisso | Significato |

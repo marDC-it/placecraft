@@ -201,7 +201,7 @@ elementi: da qui in poi non chiede più nulla a OpenStreetMap (RNF-R05).
 - **Altri cittadini**: confrontare proposte i cui costi sono calcolati tutti nello stesso modo e che,
   una volta pubblicate, non cambiano più.
 
-**Precondizioni:** la consultazione è aperta (BR-01).
+**Precondizioni:** la consultazione è aperta (BR-01) e l'utente è autenticato (UC1).
 
 **Garanzia minima:** una proposta non valida non viene mai pubblicata (BR-06); una bozza salvata non va
 persa, a meno che il cittadino non la elimini.

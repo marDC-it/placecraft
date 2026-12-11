@@ -79,9 +79,7 @@ la fonte del prezzario (RNF-L03); ogni mappa riporta l'attribuzione di OpenStree
 | E12 | Altre regioni (importazione di un altro prezzario) |
 | E13 | Ambito territoriale del promotore: un promotore apre consultazioni solo nei comuni che gli sono assegnati |
 
-La divisione segue la condizione del professore. Annulla/ripeti è un'estensione perché il professore
-lo cita fra le cose che allargano il perimetro. Nel nucleo ci sono due cose che lui non nomina: la
-collezione filtrata e ordinata (UC4, passi 1-5), perché è un requisito del corso, con pochi filtri; e
+In aggiunta nel nucleo ci sono: la collezione filtrata e ordinata (UC4, passi 1-5), perché è un requisito del corso, con pochi filtri; e
 l'autenticazione (UC1), perché proposte, valutazioni e commenti richiedono un utente.
 
 ---

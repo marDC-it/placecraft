@@ -41,7 +41,7 @@ placecraft/
 
 ```bash
 npm install
-cp .env.example .env.local   # poi inserisci URL e chiave publishable del progetto Supabase
+cp .env.example .env.local   # da inserire URL e chiave publishable del progetto Supabase
 npm run dev
 ```
 

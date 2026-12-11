@@ -1,13 +1,13 @@
 # 04 · Architettura
 
-> Bozza da completare man mano che il codice prende forma. I vincoli e i requisiti non funzionali che
+> Da completare man mano che il codice prende forma. I vincoli e i requisiti non funzionali che
 > l'architettura deve rispettare (`RNF-…`) sono in [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
 
 ## Stack (vincoli del corso)
 
 - **React 19 + Vite**, React Router per le viste.
 - **Stato**: Context + `useReducer` (niente Redux). L'editor usa `useReducer`; come estensione, `{ past, present, future }` per annulla/ripeti.
-- **Dati**: tutte le chiamate passano da `src/api.js` (RNF-S01), scritte con `fetch` come nel corso (niente supabase-js: RNF-C04), verso **Supabase fin dallo sviluppo** (PostgREST, Auth, policy RLS, PostGIS). Niente json-server: `valida_proposta` esiste solo nel database (indicazione del professore).
+- **Dati**: tutte le chiamate passano da `src/api.js` (RNF-S01), scritte con `fetch` (niente supabase-js: RNF-C04), verso **Supabase fin dallo sviluppo** (PostgREST, Auth, policy RLS, PostGIS). Niente json-server: `valida_proposta` esiste solo nel database.
 - **Deploy**: Vercel per il front end, Supabase per i dati (RNF-C06).
 - **Non usati** (esclusi dal corso): server nostro, Next.js, Docker, realtime multiplayer.
 

@@ -250,7 +250,7 @@ parte una somma per questi lavori. Nel computo metrico rimozioni e spostamenti c
 - **3-4a. Il cittadino sposta un elemento**, nuovo o esistente, in un altro punto:
   1. Il sistema aggiorna la posizione. Il costo non cambia.
 - **3-4b. Il cittadino rimuove un elemento nuovo:**
-  1. Il sistema lo toglie dalla mappa e dal computo; il costo scende.
+  1. Il sistema lo toglie dalla mappa e dal computo; il costo si aggiorna.
 - **3-4c. Il cittadino rimuove un elemento esistente:**
   1. Il sistema lo lascia visibile come «da rimuovere», senza costo, e lo aggiunge al computo con la
      nota «non conteggiato nel budget» (BR-05).

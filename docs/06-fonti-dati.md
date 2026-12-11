@@ -8,7 +8,7 @@ I requisiti che derivano da queste fonti (interfacce, attribuzioni, licenze: `RN
 | **Overpass** (OpenStreetMap) | perimetro dello spazio (con le aree escluse) ed elementi esistenti | solo all'apertura di una consultazione (UC2, passo 6); il risultato è copiato nel database; il perimetro è valido solo se è un poligono | i parchi dell'Aquila sono mappati con perimetro ed elementi; le relazioni multipoligono hanno tratti esterni non in ordine e aree interne: serve `osmtogeojson` |
 | **Nominatim** | trovare lo spazio per nome | all'apertura (UC2, passo 4) | parametri `format=jsonv2`, `addressdetails=1`, `countrycodes=it`, `limit=40`; si tengono i risultati con `osm_type` `way` o `relation`, di tipo parco (`leisure=park`), giardino (`leisure=garden`, `natural=garden`) o piazza (`place=square`, `highway=pedestrian`), con `address["ISO3166-2-lvl4"]` di una regione con prezzario (`IT-65` per l'Abruzzo); per ogni risultato si mostrano comune (`city`, `town` o `village`) e provincia (`county`). Lo stesso nome compare in comuni diversi: il promotore sceglie da una lista. Verifiche del 09/12: la regione è nel campo `address["ISO3166-2-lvl4"]` (L'Aquila e Chieti `IT-65`, Roma `IT-62`), presente in tutti i risultati provati; il limite predefinito è 10 risultati («Villa Comunale» ne dà 10 in cinque regioni); il servizio pubblico a volte risponde con un errore 503 per sovraccarico (RNF-P04). **Policy d'uso del servizio pubblico** (RNF-I01): al massimo una richiesta al secondo per l'intera applicazione, nessuna ricerca automatica mentre si digita, richieste che identificano l'applicazione, attribuzione di OpenStreetMap anche sui risultati |
 | **Wikidata** (estensione) | descrizione e foto (proprietà P18) | alla visualizzazione o all'apertura | — |
-| **Wikimedia Commons** (estensione) | autore e licenza della foto | idem | l'autore arriva come HTML: ridurlo a testo (DOMParser), mai inserirlo come HTML |
+| **Wikimedia Commons** (estensione) | autore e licenza della foto | idem | l'autore arriva come HTML: ridurlo a testo (DOMParser), mai inserito come HTML |
 | **Tile della mappa** | OpenFreeMap | sempre | attribuzione obbligatoria (RNF-L02); da verificare il testo esatto con la libreria di mappa che sceglieremo |
 | **Elenco dei comuni italiani** (ISTAT) | codice, nome e provincia dei comuni d'Abruzzo | importato una volta nel database | file `Elenco-comuni-italiani.xlsx`, aggiornato al 21/02/2026, dal link permanente della pagina ISTAT «Codici dei comuni, delle province e delle regioni». Verifica del 09/12: i comuni d'Abruzzo (codice regione `13`) sono 305 (AQ 108, CH 104, TE 47, PE 46); nessuno ha un nome in altra lingua. Il comune di una consultazione si ricava dall'indirizzo di Nominatim (`city`, `town` o `village`) confrontandolo con i nomi dell'elenco, e il promotore lo conferma (UC2, passo 7; BR-12). Nel confronto attenzione alle varianti di scrittura (apostrofo tipografico o dritto, es. «L’Aquila» e «L'Aquila»; maiuscole) |
 | **Prezzario Regione Abruzzo 2026** | codici e prezzi ufficiali | importato una volta nel database | DGR n. 434 del 22/07/2026, BURAT Ordinario n. 31 del 05/08/2026; solo PDF. Capitoli U.06 (arredo urbano), U.07 (opere a verde), EL.65 (illuminazione pubblica): 490 voci. Che cosa comprendono i prezzi lo dicono le **Avvertenze generali**, un allegato separato (pp. 11-12): spese generali (15%) e utile d'impresa (10%) compresi, IVA esclusa; la colonna «SIC. €» è la quota per la sicurezza della singola lavorazione, già compresa nel prezzo; i costi della sicurezza del piano di cantiere si aggiungono a parte (capitolo S). Nei file JSON i codici hanno il prefisso della regione e dell'anno, come nel PDF: `ABR26_U.06.10.170.10` |
@@ -57,10 +57,6 @@ Verifica fatta il 25/11/2026.
    pubblicazione aperta fissato da una legge specifica. In ogni caso il nostro uso è didattico e non
    commerciale.
 
-Resta un margine interpretativo, perché l'Allegato parla di «formato» open data. Se il professore
-vuole una conferma ufficiale, scriviamo alla Regione (URP, `urp@regione.abruzzo.it`, o il servizio che
-cura il prezzario).
-
 Testi di riferimento: per le norme fa fede il testo su [Normattiva](https://www.normattiva.it); la DGR e
 gli allegati sono sul BURAT Ordinario n. 31 del 05/08/2026.
 
@@ -84,9 +80,3 @@ gli allegati sono sul BURAT Ordinario n. 31 del 05/08/2026.
 - `data/catalogo.json`: i tipi di elemento del catalogo e le loro composizioni (voci e quantità).
 - `data/comuni_abruzzo.json`: i 305 comuni d'Abruzzo (codice ISTAT, nome, sigla della provincia), estratti
   dall'elenco ISTAT; in cima la fonte e i codici della regione (`13` per l'ISTAT, `IT-65` per Nominatim).
-
-## Estendere ad altre regioni
-
-Il modello prevede regione e anno del prezzario. Per una regione nuova: importare il suo prezzario e
-associarne le voci ai tipi del catalogo (righe di Composizione). Alcune regioni pubblicano già dati
-strutturati (Puglia via CKAN; Toscana, Lombardia, Veneto in CSV/XML); l'Abruzzo solo PDF.

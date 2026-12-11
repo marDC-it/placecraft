@@ -299,10 +299,6 @@ parte una somma per questi lavori. Nel computo metrico rimozioni e spostamenti c
 
 **Frequenza:** ogni cittadino una o poche proposte per consultazione, spesso in più sessioni.
 
-**Questioni aperte**
-
-- Voce U.07.10.440: include la messa a dimora?
-
 ---
 
 ## UC4 · Esprimere un parere sulle proposte

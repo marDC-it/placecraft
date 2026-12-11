@@ -55,5 +55,4 @@ requisito in [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
 
 ## Decisioni aperte
 
-- Ritirare una proposta pubblicata (estensione E3): che cosa succede a valutazioni e commenti.
-- Voci da confermare nel PDF (es. U.07.10.440: include la messa a dimora?).
+Le questioni ancora aperte che riguardano il modello dei dati sono in [10](10-da-decidere.md).

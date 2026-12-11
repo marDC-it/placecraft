@@ -15,14 +15,17 @@ e motivo, si aggiornano i documenti che la riguardano e la riga si toglie da qui
 
 ## 2. Da decidere
 
-Nessuna questione aperta: D1–D10 sono state decise il 10/12 ([07](07-decisioni.md)). Le prossime
-nasceranno con lo schema del database e il codice.
+D1–D10 sono state decise il 10/12 ([07](07-decisioni.md)). Resta una questione, da affrontare solo
+insieme alla sua estensione:
+
+| # | Questione | Quando | Documenti che tocca |
+|---|---|---|---|
+| D11 | **Ritiro di una proposta pubblicata (E3)**: che cosa succede a valutazioni e commenti che ha ricevuto? Restano visibili, si nascondono con la proposta o si cancellano? | quando si sviluppa E3 | [02](02-requisiti-e-casi-d-uso.md) (BR-08), [03](03-modello-dati.md) |
 
 ## 3. Da verificare
 
 | # | Che cosa | Chi / come |
 |---|---|---|
-| V1 | La voce U.07.10.440 del prezzario include la messa a dimora dell'albero? | lettura del PDF del prezzario |
 | V2 | Codici e prezzi del prezzario estratto (`data/prezzario_…json`) e nomi e codici dei comuni (`data/comuni_abruzzo.json`) | confronto a campione con il PDF e con il file ISTAT ([08](08-uso-ai.md)) |
 | V3 | I fatti citati nei requisiti non funzionali: la policy d'uso di Nominatim, la sospensione dei progetti Supabase del piano gratuito, i limiti del servizio email integrato di Supabase, i valori di default di Supabase Auth (conferma dell'email attiva, password di almeno 6 caratteri) | rilettura delle pagine ufficiali prima della consegna ([08](08-uso-ai.md)) |
 | V4 | Il testo esatto dell'attribuzione richiesta da OpenFreeMap | quando scegliamo la libreria della mappa ([06](06-fonti-dati.md)) |

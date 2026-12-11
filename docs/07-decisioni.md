@@ -75,6 +75,7 @@ La proposta è stata **accettata con condizioni** il 24 novembre 2026 (sintesi d
 | 10/12/2026 | `valida_proposta` rifiuta con un codice (`fuori_budget`, `fuori_perimetro`) e i dettagli; `src/api.js` li traduce in un messaggio | come nel corso, gli errori si riconoscono nel modulo delle API (risposta non `ok`) e il component mostra lo stato di errore; i testi per l'utente stanno nel front end |
 | 10/12/2026 | Esclusioni nel computo: una nota fissa sotto ogni computo («Prezzi comprensivi di spese generali (15%) e utile d'impresa (10%). Esclusi: IVA, spese tecniche, costi aggiuntivi per la sicurezza del cantiere e lavori non compresi nelle voci, per esempio scavi, allacci e pavimentazioni») | una riga chiara, senza studiare il prezzario voce per voce. Verificato da noi il 10/12 nelle Avvertenze generali del prezzario (pp. 11-12): i prezzi comprendono spese generali e utile e gli oneri della sicurezza della singola lavorazione (colonna «SIC. €»); l'IVA è a parte; i costi della sicurezza del piano di sicurezza del cantiere (PSC) si aggiungono, con le voci del capitolo S |
 | 10/12/2026 | Il diagramma dei casi d'uso resta senza UC1 | è una sotto-funzione; le inclusioni sono scritte nelle schede |
+| 11/12/2026 | La voce U.07.10.440 (piante con zolla, fusto 16÷18 cm) comprende la messa a dimora: il costo dell'albero nel catalogo è quello della pianta messa a dimora | il prezzario non lo ripete nella voce, ma la 440 segue la U.07.10.430, che descrive la «Messa a dimora di piante comprensiva di fornitura della stessa, scavo, piantagione, rinterro…» e termina con i due punti: la 440 e la 450 ne sono altre misure. Inoltre l'incidenza della manodopera delle sue varianti è dal 19 al 35% (tilia americana: 34,7%), incompatibile con la sola fornitura della pianta e vicina a quella della 430, che la messa a dimora la dice esplicitamente (17,1% per il cedrus atlantica). Subito dopo, la U.07.10.470 è un «Sovraprezzo per piantumazione su strade, marciapiedi…», che ha senso solo se le voci precedenti sono piantumazioni; nel capitolo non ci sono voci di sola fornitura di piante. È una deduzione dalla struttura del prezzario, non una frase esplicita |
 
 ## Punti aperti
 
@@ -90,3 +91,5 @@ Risolti:
 - [x] Rimozioni e spostamenti di elementi esistenti: costo zero, fuori budget (25/11)
 - [x] Requisiti non funzionali per la consegna del 15/12: aggiunti in [02](02-requisiti-e-casi-d-uso.md) (10/12)
 - [x] Questioni D1–D10 del file 10: decise il 10/12 (righe qui sopra)
+- [x] Voce U.07.10.440 e messa a dimora (verifica V1): chiusa l'11/12
+- [ ] Ritiro di una proposta pubblicata (E3): aperta, in [10](10-da-decidere.md) (D11)

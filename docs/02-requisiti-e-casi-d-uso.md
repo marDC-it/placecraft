@@ -411,7 +411,7 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 | ID | Regola | Variabilità | Fonte |
 |---|---|---|---|
 | BR-01 | Una consultazione è **aperta** finché non è trascorsa la scadenza fissata dal promotore, poi è **chiusa**. Il passaggio avviene da sé, alla scadenza, senza l'intervento di nessuno. A consultazione chiusa non si pubblicano proposte, non si danno valutazioni e non si scrivono commenti, né si modificano o eliminano valutazioni e commenti. | bassa; con E8 il promotore può chiudere in anticipo (anticipando la scadenza) | UC3, UC4; [07](07-decisioni.md) (25/11) |
-| BR-02 | Solo un promotore apre una consultazione. Un promotore è un cittadino **abilitato a mano**, fuori dall'applicazione; insieme all'abilitazione riceve il suo **nome** di ente (es. «Comune di Celano»), che compare sulle consultazioni che apre. | bassa; E13 aggiunge l'ambito territoriale | UC1, UC2; rilievi del professore del 24/11 |
+| BR-02 | Solo un promotore apre una consultazione. Un promotore è un cittadino **abilitato a mano**, fuori dall'applicazione; insieme all'abilitazione riceve il suo **nome** di ente (es. «Comune di Celano»), che compare sulle consultazioni che apre. | bassa; E13 aggiunge l'ambito territoriale | UC1, UC2; Requisiti del corso |
 | BR-03 | Si aprono consultazioni solo su parchi, giardini e piazze con un perimetro chiuso, che si trovano in una regione di cui il sistema ha il prezzario (oggi l'Abruzzo). | media: con E12 altre regioni | UC2; [07](07-decisioni.md) (09/12) |
 | BR-04 | Regione e anno del prezzario di una consultazione si fissano alla sua apertura e non cambiano più: tutti i costi della consultazione si calcolano con quell'edizione. | bassa | UC2, UC3 |
 | BR-05 | Il budget copre solo gli **elementi nuovi**. Spostare o rimuovere un elemento esistente ha costo zero; nel computo metrico compare con la nota «non conteggiato nel budget». | media: è un'ipotesi di progetto | UC3 (ipotesi di progetto) |
@@ -430,7 +430,7 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 |---|---|---|
 | RNF-U01 | Elenco delle consultazioni, pagina di una consultazione, pagina di una proposta, registrazione, accesso e account sono utilizzabili con un viewport largo almeno **360 px CSS**; l'editor e l'apertura di una consultazione con un viewport largo almeno **768 px CSS**. «Utilizzabile» significa: nessuno scorrimento orizzontale e nessun contenuto tagliato. Sotto queste larghezze il sistema invita a usare uno schermo più grande. Si verifica con la modalità dispositivo degli strumenti per sviluppatori del browser. | UC1–UC4; statistiche sulle risoluzioni dei dispositivi (StatCounter, 2026) |
 | RNF-U02 | L'interfaccia è in italiano. Gli importi sono in euro, con il punto per le migliaia e la virgola per i decimali (es. «1.250,00 €»); le date sono nel formato gg/mm/aaaa. | — |
-| RNF-U03 | Durante ogni attesa di dati da un servizio remoto, il sistema mostra che sta caricando. | UC2; documento del professore, §1 |
+| RNF-U03 | Durante ogni attesa di dati da un servizio remoto, il sistema mostra che sta caricando. | UC2; Requisiti del corso |
 | RNF-U04 | I messaggi di errore e di rifiuto spiegano il motivo in parole comprensibili e, quando ha senso, dicono che cosa fare; non mostrano il testo tecnico dell'errore. Vale anche per il rifiuto di una pubblicazione da parte del server (UC3, 10c). | UC3 |
 | RNF-U05 | Ogni azione irreversibile (pubblicare una proposta, eliminare una bozza, eliminare un commento) chiede una conferma esplicita, che dice che l'azione non si può annullare. | UC3, UC4 |
 | RNF-U06 | Nell'editor, budget, costo, eventuale sforamento e avvisi sono sempre visibili senza scorrere la pagina. | UC3 |
@@ -447,7 +447,7 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 |---|---|---|
 | RNF-R01 | Se un salvataggio non riesce (errore di rete o del server), il sistema non perde i dati inseriti: le modifiche dell'editor, i dati di una consultazione in apertura, una valutazione o il testo di un commento restano dove sono, e il cittadino può riprovare. | UC2 (10a), UC3 (6b, 10a), UC4 (8a, 10a) |
 | RNF-R02 | La validità di una proposta (BR-06) la verifica il server al momento della pubblicazione, senza fidarsi del costo o degli avvisi calcolati nel browser. Il calcolo nel browser serve solo alla risposta immediata dell'editor. | UC3; proposta; [04](04-architettura.md) |
-| RNF-R03 | Le regole BR-01, BR-02, BR-07, BR-08, BR-09, BR-10, BR-11, BR-12 e BR-13 sono applicate dal database (policy di Row Level Security, vincoli e permessi sulle colonne) e valgono anche per le richieste che non passano dall'interfaccia. | documento del professore, §2; [03](03-modello-dati.md) |
+| RNF-R03 | Le regole BR-01, BR-02, BR-07, BR-08, BR-09, BR-10, BR-11, BR-12 e BR-13 sono applicate dal database (policy di Row Level Security, vincoli e permessi sulle colonne) e valgono anche per le richieste che non passano dall'interfaccia. | Requisiti del corso; [03](03-modello-dati.md) |
 | RNF-R04 | Una consultazione è visibile ai cittadini solo quando è salvata completa, con perimetro ed elementi esistenti; se l'apertura si interrompe, quella incompleta non compare in nessun elenco. | UC2 (garanzia minima, 10a); [03](03-modello-dati.md) |
 | RNF-R05 | Dopo l'apertura, una consultazione non dipende più da OpenStreetMap: perimetro ed elementi esistenti si leggono dalla copia salvata nel database. | UC2 (garanzia di successo) |
 | RNF-R06 | Ogni account ha il suo profilo, con il nome (e l'eventuale comune) dati alla registrazione: non esiste un account senza profilo. | UC1; [07](07-decisioni.md) (10/12) |
@@ -474,7 +474,7 @@ connessione domestica e sui dati della demo (gli spazi pubblici dell'Aquila).
 
 | ID | Requisito | Fonte |
 |---|---|---|
-| RNF-S01 | Tutte le chiamate al server stanno in un solo modulo, `src/api.js`; i component non chiamano mai `fetch` direttamente. Cambiare server richiede di modificare solo quel modulo. | documento del professore, §2 |
+| RNF-S01 | Tutte le chiamate al server stanno in un solo modulo, `src/api.js`; i component non chiamano mai `fetch` direttamente. Cambiare server richiede di modificare solo quel modulo. | Requisiti del corso |
 | RNF-S02 | Aggiungere una regione richiede solo di importarne il prezzario e associarne le voci ai tipi del catalogo, senza modificare il codice dell'applicazione. | estensione E12; [06](06-fonti-dati.md) |
 | RNF-S03 | Lo schema del database, i vincoli, le policy e i trigger sono definiti in file SQL versionati in `supabase/migrations/`, da cui il database si ricrea da zero. | README del repository |
 | RNF-S04 | I dati importati (prezzario, catalogo, comuni) sono nel repository, in `data/`, ciascuno con la sua fonte, e si caricano una volta nel database: l'applicazione non li chiede alle fonti durante l'uso. Il prezzario si rigenera dal PDF ufficiale con `scripts/estrai-prezzario.mjs`. | [06](06-fonti-dati.md) |
@@ -484,15 +484,14 @@ connessione domestica e sui dati della demo (gli spazi pubblici dell'Aquila).
 
 | ID | Vincolo | Fonte |
 |---|---|---|
-| RNF-C01 | Front end in React 19 su Vite, con i component in file `.jsx`. | documento del professore, §2 |
-| RNF-C02 | Una sola tecnologia di stile, usata in modo coerente in tutta l'applicazione. | documento del professore, §2 |
-| RNF-C03 | Navigazione con React Router: ogni vista ha il suo URL. | documento del professore, §1–2; [04](04-architettura.md) |
-| RNF-C04 | Server: Supabase (PostgreSQL con PostGIS, PostgREST, Auth), usato anche in sviluppo al posto di json-server. Le chiamate si fanno con `fetch` (API REST e API di autenticazione), senza la libreria supabase-js. Nel database, oltre a tabelle, vincoli e policy, ci sono solo due trigger scritti da noi: `valida_proposta` (BR-06) e `handle_new_user` (RNF-R06). Nessuna funzione RPC: costo, computo, medie delle valutazioni e ordinamenti si calcolano nel front end. | rilievi del professore del 24/11; documento del professore, §2; [04](04-architettura.md), [05](05-api-rest.md) |
-| RNF-C05 | Esclusi: un server proprio su una PaaS gratuita, framework con rendering lato server (Next.js, Remix), Docker. | documento del professore, §2 |
-| RNF-C06 | Il front end è pubblicato su Vercel; URL e chiave pubblica (*publishable*) di Supabase sono impostati nelle variabili d'ambiente di Vercel. Nel bundle compare solo la chiave pubblica: nessuna chiave con privilegi amministrativi, e `.env.local` non è nel repository. | documento del professore, §2 |
-| RNF-C07 | Chiunque abbia il link dell'applicazione pubblicata può registrarsi e usarla, senza passaggi che dipendano da noi. | documento del professore, §2 |
-| RNF-C08 | L'applicazione parte da un clone pulito con `npm install` e `npm run dev`, seguendo il README, che spiega come creare `.env.local` a partire da `.env.example`. | documento del professore, §2 |
-| RNF-C09 | L'applicazione funziona nelle ultime due versioni di Chrome, Firefox ed Edge. | — |
+| RNF-C01 | Front end in React 19 su Vite, con i component in file `.jsx`. | Requisiti del corso |
+| RNF-C02 | Una sola tecnologia di stile, usata in modo coerente in tutta l'applicazione. | Requisiti del corso |
+| RNF-C03 | Navigazione con React Router: ogni vista ha il suo URL. | Requisiti del corso; [04](04-architettura.md) |
+| RNF-C04 | Server: Supabase (PostgreSQL con PostGIS, PostgREST, Auth), usato anche in sviluppo al posto di json-server. Le chiamate si fanno con `fetch` (API REST e API di autenticazione), senza la libreria supabase-js. Nel database, oltre a tabelle, vincoli e policy, ci sono solo due trigger scritti da noi: `valida_proposta` (BR-06) e `handle_new_user` (RNF-R06). Nessuna funzione RPC: costo, computo, medie delle valutazioni e ordinamenti si calcolano nel front end. | Requisiti del corso; [04](04-architettura.md), [05](05-api-rest.md) |
+| RNF-C05 | Esclusi: un server proprio su una PaaS gratuita, framework con rendering lato server (Next.js, Remix), Docker. | Requisiti del corso |
+| RNF-C06 | Il front end è pubblicato su Vercel; URL e chiave pubblica (*publishable*) di Supabase sono impostati nelle variabili d'ambiente di Vercel. Nel bundle compare solo la chiave pubblica: nessuna chiave con privilegi amministrativi, e `.env.local` non è nel repository. | Requisiti del corso |
+| RNF-C07 | Chiunque abbia il link dell'applicazione pubblicata può registrarsi e usarla, senza passaggi che dipendano da noi. | Requisiti del corso |
+| RNF-C08 | L'applicazione parte da un clone pulito con `npm install` e `npm run dev`, seguendo il README, che spiega come creare `.env.local` a partire da `.env.example`. | Requisiti del corso |
 
 ### Interfacce con sistemi esterni
 

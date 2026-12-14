@@ -14,7 +14,7 @@ quale progetto) e, da autenticati, `Authorization: Bearer <access_token>` (chi).
 
 | Metodo e percorso | Che cosa restituisce |
 |---|---|
-| `GET /rest/v1/consultazioni` | le consultazioni; filtri e ordinamenti dall'URL. Lo stato non è una colonna (BR-01): le aperte sono quelle con la scadenza nel futuro, es. `?scadenza=gt.2026-12-10T10:00:00Z&order=scadenza` (l'istante è quello corrente, calcolato dal browser); le chiuse con `scadenza=lte.…`; per comune `&comune=eq.<codice ISTAT>`; sempre `&completa=eq.true` (RNF-R04) |
+| `GET /rest/v1/consultazioni` | le consultazioni; filtri e ordinamenti dall'URL; sempre `&completa=eq.true` (RNF-R04). Lo stato non è una colonna (BR-01): le aperte sono quelle con la scadenza nel futuro (`scadenza=gt.<adesso>`, istante calcolato dal browser), le chiuse quelle con `scadenza=lte.<adesso>`. L'elenco iniziale sono due richieste unite nel front end: le aperte con `order=scadenza.asc`, poi le chiuse con `order=scadenza.desc`. Per nome `&nome=ilike.*testo*`; per comune `&comune=eq.<codice ISTAT>`; per scadenza, es. entro 7 giorni, `&and=(scadenza.gt.<adesso>,scadenza.lte.<adesso + 7 giorni>)`. Il numero di proposte pubblicate con `&select=*,proposte(count)&proposte.stato=eq.pubblicata` |
 | `GET /rest/v1/proposte?consultazione_id=eq.ID&stato=eq.pubblicata` | le proposte pubblicate di una consultazione |
 | `GET /rest/v1/elementi_proposta?proposta_id=eq.ID` | gli elementi di una proposta, con posizione e tipo |
 | `GET /rest/v1/valutazioni?proposta_id=eq.ID` | le valutazioni di una proposta; media e numero si calcolano nel front end |

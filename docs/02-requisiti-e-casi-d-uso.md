@@ -10,7 +10,7 @@
 
 Nel nucleo ci sono tre casi d'uso, uno per ciascun obiettivo che un utente porta a Placecraft:
 il promotore apre una consultazione, il cittadino propone come sistemare lo spazio, il cittadino dà il
-suo parere sulle proposte degli altri. L'autenticazione è una sotto-funzione: UC3 e UC4 la includono, UC2 la richiede
+suo parere sulle proposte degli altri. L'autenticazione è una sotto-funzione: UC4 la include, UC2 e UC3 la richiedono
 come precondizione.
 Consultare elenchi, valutare e commentare non sono casi d'uso separati: sono passi di UC4.
 
@@ -43,7 +43,7 @@ importati nel nostro database.
 
 ![Diagramma UML dei casi d'uso del nucleo](img/casi-d-uso.svg)
 
-UC1, sotto-funzione inclusa da UC3 e UC4 e precondizione di UC2, non è disegnata nel diagramma; le inclusioni sono
+UC1, sotto-funzione inclusa da UC4 e precondizione di UC2 e UC3, non è disegnata nel diagramma; le inclusioni sono
 descritte nelle schede.
 
 ## Nucleo
@@ -79,15 +79,16 @@ la fonte del prezzario (RNF-L03); ogni mappa riporta l'attribuzione di OpenStree
 | E12 | Altre regioni (importazione di un altro prezzario) |
 | E13 | Ambito territoriale del promotore: un promotore apre consultazioni solo nei comuni che gli sono assegnati |
 
-In aggiunta nel nucleo ci sono: la collezione filtrata e ordinata (UC4, passi 1-5), perché è un requisito del corso, con pochi filtri; e
-l'autenticazione (UC1), perché proposte, valutazioni e commenti richiedono un utente.
+Il nucleo comprende anche la collezione filtrata e ordinata (UC4, passi 1-5), perché è un requisito del
+corso, con pochi filtri, e l'autenticazione (UC1), perché proposte, valutazioni e commenti richiedono un
+utente.
 
 ---
 
 ## UC1 · Autenticarsi (sotto-funzione, brief)
 
-Inclusa da UC3 e UC4 quando il cittadino deve essere riconosciuto, prima che inserisca dati, e
-precondizione di UC2; al termine, il cittadino torna alla pagina da cui era partito (RNF-U10).
+Inclusa da UC4 quando il cittadino deve essere riconosciuto, prima che inserisca dati; è precondizione
+di UC2 e UC3. Al termine, il cittadino torna alla pagina da cui era partito (RNF-U10).
 Il cittadino si **registra** con **nome**, email e password e, se vuole, indica **il suo comune**,
 scelto dall'elenco dei comuni d'Abruzzo (BR-12); prima che li inserisca, il sistema gli dice che nome e
 comune saranno visibili a tutti (RNF-L05). Oppure **accede** con email e password di un account
@@ -239,8 +240,6 @@ parte una somma per questi lavori. Nel computo metrico rimozioni e spostamenti c
 
 **Estensioni**
 
-- **1a. Il cittadino non è autenticato:**
-  1. Il sistema include UC1; poi lo scenario prosegue.
 - **1b. Il cittadino ha già una bozza su questa consultazione** (una sola bozza per consultazione, BR-07):
   1. Invece di crearne una nuova, il sistema apre l'editor con gli elementi, il titolo e la descrizione
      della bozza salvata, e il costo ricalcolato. La bozza si può riprendere anche dalla pagina della
@@ -390,9 +389,10 @@ e il numero di valutazioni della proposta sono aggiornati.
 
 ## Requisiti non funzionali
 
-Raccoglie ciò che i casi d'uso non dicono (le *Supplementary Specifications* del modello FURPS+): le
-**regole di dominio** (Business Rules), le **qualità** del sistema (Usabilità, Affidabilità, Prestazioni, Supportabilità)
-e i **vincoli** (progettazione, interfacce con sistemi esterni, aspetti legali e operativi).
+Raccoglie ciò che i casi d'uso non dicono; corrisponde alla *Supplementary Specification* (specifica
+supplementare). I requisiti sono classificati secondo il modello FURPS+: le **regole di dominio**
+(*business rules*), le **qualità** del sistema (usabilità, affidabilità, prestazioni, supportabilità) e i
+**vincoli** (progettazione, interfacce con sistemi esterni, aspetti legali e operativi).
 
 Ogni requisito ha un identificatore e una **fonte**: un caso d'uso, il documento «Details on the final project» (4/11/2026), una lezione del corso o un nostro documento. Per le regole
 di dominio la colonna «Variabilità» dice quanto è probabile che la regola cambi, e con quale estensione.
@@ -440,7 +440,7 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 | RNF-U07 | Sulla mappa, gli elementi esistenti che restano, gli elementi aggiunti, quelli spostati e quelli da rimuovere sono distinguibili anche senza fare affidamento solo sul colore (per esempio con icone o forme diverse) e sono spiegati da una legenda. Il perimetro e le aree escluse sono distinguibili dal resto della mappa. | UC3, UC4 |
 | RNF-U08 | Accanto a ogni valutazione media si mostra il numero di valutazioni (es. «4,5 ★ (12)»). | UC4 |
 | RNF-U09 | Una ricerca con filtri e ordinamento si può ricaricare o condividere come link, ottenendo lo stesso risultato. | UC4 |
-| RNF-U10 | Quando un'operazione richiede l'accesso, il sistema lo chiede prima che il cittadino inserisca dati (l'editor si apre solo da autenticati; a chi non è autenticato, al posto della valutazione e del commento, si propone l'accesso). Dopo l'accesso il cittadino torna alla pagina da cui era partito. | UC1; UC3 (1a); UC4 (7a, 9a) |
+| RNF-U10 | Quando un'operazione richiede l'accesso, il sistema lo chiede prima che il cittadino inserisca dati (l'editor si apre solo da autenticati; a chi non è autenticato, al posto della valutazione e del commento, si propone l'accesso). Dopo l'accesso il cittadino torna alla pagina da cui era partito. | UC1; UC2 e UC3 (precondizione); UC4 (7a, 9a) |
 | RNF-U11 | Il nome di un promotore è sempre accompagnato da un **contrassegno** «Promotore», che solo il sistema può assegnare: sulle consultazioni, sulle loro pagine e accanto ai suoi commenti. | UC2, UC4; rischio che un cittadino prenda il nome di un ente (BR-11); [07](07-decisioni.md) (10/12) |
 | RNF-U12 | Tutti i moduli (registrazione, accesso, account, apertura di una consultazione, titolo e descrizione della proposta, commenti) hanno etichette visibili, segnalano accanto a ciascun campo l'errore che lo riguarda e sono compilabili da tastiera; il testo ha un contrasto conforme al livello AA delle WCAG 2.1. | UC1–UC4 |
 

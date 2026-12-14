@@ -1,6 +1,6 @@
 # 02 · Requisiti e casi d'uso
 
-> Bozza per la consegna del 15 dicembre (requisiti funzionali, non funzionali, mockup). I requisiti
+> Il seguente documento riporta: requisiti funzionali, non funzionali e mockup delle schermate principali. I requisiti
 > funzionali sono espressi come **casi d'uso**, in formato fully dressed (Cockburn). I requisiti non
 > funzionali, le regole di dominio e i vincoli sono nell'ultima sezione,
 > [Requisiti non funzionali](#requisiti-non-funzionali). Adottiamo uno **sviluppo incrementale**: il
@@ -23,7 +23,7 @@ identificatore.
 
 | Requisito del progetto | Come lo soddisfa Placecraft | Dove |
 |---|---|---|
-| Una collezione listata, filtrata e ordinata | consultazioni filtrate per comune (di default quello del cittadino) e stato; proposte pubblicate filtrate per costo e ordinate per valutazione media, costo, data. Filtri e ordinamento nell'URL | UC4, passi 1-5 |
+| Una collezione listata, filtrata e ordinata | consultazioni cercate per nome e filtrate per comune (di default quello del cittadino), stato e scadenza, prima le aperte; proposte pubblicate filtrate per costo e ordinate per valutazione media, costo, data. Filtri e ordinamento nell'URL | UC4, passi 1-5 |
 | Creare, modificare, eliminare, con persistenza | consultazioni (UC2); bozze create, modificate, eliminate (UC3); valutazioni date, cambiate, ritirate e commenti scritti, modificati, eliminati (UC4) | UC2, UC3, UC4 |
 | Dati dall'esterno | Nominatim e Overpass (UC2); prezzario regionale (UC3) | UC2, UC3 |
 | Regola che non può stare né nel client né nelle policy | `valida_proposta`: costo ricalcolato dal prezzario e perimetro controllato con PostGIS (BR-06, RNF-R02) | UC3, passo 10 |
@@ -322,11 +322,8 @@ e il numero di valutazioni della proposta sono aggiornati.
 **Scenario principale di successo**
 
 1. Il cittadino apre l'elenco delle consultazioni.
-2. Il sistema mostra le consultazioni aperte del comune del cittadino (BR-12), ordinate per scadenza,
-   ciascuna con nome dello spazio, comune, nome del promotore (con il contrassegno «Promotore»,
-   RNF-U11), budget e scadenza.
-3. Il cittadino, se vuole, cambia i filtri (comune, scelto dall'elenco, e stato aperta o chiusa) e sceglie
-   una consultazione.
+2. Il sistema mostra le consultazioni del comune del cittadino (BR-12): prima le aperte, dalla scadenza più vicina, poi le chiuse, dalla più recente. Ciascuna con nome dello spazio, comune, stato, scadenza, budget, numero di proposte pubblicate e nome del promotore (con il contrassegno «Promotore», RNF-U11).
+3. Il cittadino, se vuole, cerca per nome dello spazio e cambia i filtri (comune, scelto dall'elenco; stato: aperta, chiusa o tutte; scadenza: entro 7 giorni, entro 30 giorni o qualsiasi), poi sceglie una consultazione.
 4. Il sistema mostra la consultazione: la mappa con perimetro, aree escluse ed elementi esistenti; il nome
    del promotore, il budget e la scadenza; le proposte pubblicate, ciascuna con titolo, autore, costo,
    valutazione media e numero di valutazioni.
@@ -345,9 +342,9 @@ e il numero di valutazioni della proposta sono aggiornati.
 **Estensioni**
 
 - **2a. Il cittadino non è autenticato, o non ha indicato un comune:**
-  1. Il sistema mostra tutte le consultazioni aperte, ordinate per scadenza.
-- **2b. Nel comune del cittadino non ci sono consultazioni aperte:**
-  1. Il sistema lo dice e mostra le consultazioni aperte degli altri comuni, ordinate per scadenza.
+  1. Il sistema mostra le consultazioni di tutti i comuni, nello stesso ordine.
+- **2b. Nel comune del cittadino non ci sono consultazioni:**
+  1. Il sistema lo dice e mostra quelle degli altri comuni, nello stesso ordine.
 - **2-6a. I dati non arrivano:**
   1. Il sistema lo segnala e offre di riprovare.
 - **3a. Nessuna consultazione corrisponde ai filtri:**

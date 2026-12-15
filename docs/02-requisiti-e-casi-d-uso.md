@@ -55,7 +55,8 @@ descritte nelle schede.
 | UC3 | Proporre una sistemazione dello spazio | Cittadino | user-goal |
 | UC4 | Esprimere un parere sulle proposte | Cittadino | user-goal |
 
-I mockup coprono le schermate dei tre casi d'uso: apertura di una consultazione (UC2); editor (UC3); elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4); più, in forma semplice, registrazione, accesso e account (UC1).
+I mockup coprono le schermate dei tre casi d'uso: apertura di una consultazione (UC2); editor (UC3); elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4); più, in forma semplice, registrazione, accesso e account (UC1). Le tavole sono in
+[11](11-mockup.md).
 
 **Regole comuni.** Valgono per tutti i casi d'uso e sono definite nella sezione finale: una consultazione
 è aperta fino alla scadenza, poi è chiusa (BR-01); ogni costo è una «stima indicativa, IVA esclusa», con

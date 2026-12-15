@@ -8,9 +8,7 @@ e motivo, si aggiornano i documenti che la riguardano e la riga si toglie da qui
 
 ## 1. Da completare per la consegna del 15 dicembre
 
-| # | Che cosa | Dove |
-|---|---|---|
-| F1 | Mockup delle schermate del nucleo: apertura di una consultazione (UC2); editor (UC3); elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4); in forma semplice registrazione, accesso e account (UC1) | [02](02-requisiti-e-casi-d-uso.md), sezione Nucleo |
+Niente: i mockup (F1) sono in [11](11-mockup.md).
 
 ## 2. Da decidere
 

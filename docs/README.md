@@ -12,6 +12,7 @@
 | [08-uso-ai.md](08-uso-ai.md) | come abbiamo usato l'AI |
 | [09-glossario.md](09-glossario.md) | i termini del progetto |
 | [10-da-decidere.md](10-da-decidere.md) | le questioni ancora da decidere, quelle da verificare e le possibili aggiunte future |
+| [11-mockup.md](11-mockup.md) | i mockup delle schermate principali e la mappa della navigazione |
 
 Convenzioni: documentazione in italiano, in Markdown, aggiornata nella stessa pull request del codice
 che cambia.

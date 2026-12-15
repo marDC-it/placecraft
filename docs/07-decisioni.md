@@ -93,4 +93,5 @@ Risolti:
 - [x] Requisiti non funzionali per la consegna del 15/12: aggiunti in [02](02-requisiti-e-casi-d-uso.md) (10/12)
 - [x] Questioni D1–D10 del file 10: decise il 10/12 (righe qui sopra)
 - [x] Voce U.07.10.440 e messa a dimora (verifica V1): chiusa l'11/12
+- [x] Mockup delle schermate del nucleo per la consegna del 15/12: in [11](11-mockup.md) (15/12)
 - [ ] Ritiro di una proposta pubblicata (E3): aperta, in [10](10-da-decidere.md) (D11)

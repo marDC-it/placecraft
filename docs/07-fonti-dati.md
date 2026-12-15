@@ -1,4 +1,4 @@
-# 06 · Fonti dei dati
+# 07 · Fonti dei dati
 
 I requisiti che derivano da queste fonti (interfacce, attribuzioni, licenze: `RNF-I…`, `RNF-L…`) sono in
 [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).

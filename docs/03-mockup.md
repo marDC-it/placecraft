@@ -1,4 +1,4 @@
-# 11 · Mockup
+# 03 · Mockup
 
 I mockup delle schermate principali, consegnati il 15/12/2026 insieme ai requisiti
 ([02](02-requisiti-e-casi-d-uso.md)). Coprono i casi d'uso del nucleo. Ogni tavola riporta in alto il

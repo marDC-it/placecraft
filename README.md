@@ -12,7 +12,7 @@ Autori: Mario Del Corvo, Gennaro Ranalli, Lorenzo Rodorigo.
 
 ## Stato del progetto
 
-- [x] Proposta consegnata (20 novembre 2026): **accettata con condizioni** (24 novembre 2026), vedi [docs/07-decisioni.md](docs/07-decisioni.md)
+- [x] Proposta consegnata (20 novembre 2026): **accettata con condizioni** (24 novembre 2026), vedi [docs/08-decisioni.md](docs/08-decisioni.md)
 - [x] Proposta definitiva, aggiornata ai rilievi (25 novembre 2026)
 - [ ] Requisiti, con nucleo ed estensioni separati (15 dicembre 2026)
 - [ ] Scheletro dell'app (React 19 + Vite)
@@ -57,4 +57,4 @@ Mappe e dati geografici © [OpenStreetMap](https://www.openstreetmap.org/copyrig
 foto da Wikimedia Commons con autore e licenza indicati nell'app; prezzi dal Prezzario della Regione
 Abruzzo 2026 (DGR n. 434/2026), pubblicato come dato aperto ai sensi del D.Lgs. 36/2023, All. I.14;
 i costi mostrati sono stime indicative, IVA esclusa. Elenco dei comuni: ISTAT, 21/02/2026, licenza
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it); estratti i comuni d'Abruzzo. Dettagli in [docs/06-fonti-dati.md](docs/06-fonti-dati.md).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it); estratti i comuni d'Abruzzo. Dettagli in [docs/07-fonti-dati.md](docs/07-fonti-dati.md).

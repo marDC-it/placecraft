@@ -1,4 +1,4 @@
-# 04 · Architettura
+# 05 · Architettura
 
 > Da completare man mano che il codice prende forma. I vincoli e i requisiti non funzionali che
 > l'architettura deve rispettare (`RNF-…`) sono in [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
@@ -51,7 +51,7 @@ tocca nessuna riga. Per questo `src/api.js` chiede indietro la riga modificata
 per esempio perché la consultazione è scaduta nel frattempo (UC3 6c, 10b).
 
 Accanto a `valida_proposta` c'è solo `handle_new_user`, il trigger che crea il profilo alla registrazione
-([03](03-modello-dati.md)). Sono due trigger: niente funzioni RPC (RNF-C04). Il costo e la sintesi per il
+([04](04-modello-dati.md)). Sono due trigger: niente funzioni RPC (RNF-C04). Il costo e la sintesi per il
 promotore si calcolano nel front end, a partire dai dati letti con PostgREST.
 
 ## Impostazioni del progetto Supabase

@@ -1,11 +1,11 @@
-# 05 · API REST
+# 06 · API REST
 
 Le API di Placecraft sono quelle che **Supabase genera automaticamente** dalle tabelle e dalle funzioni
 del database (PostgREST). Non sono API progettate e scritte da noi: le documentiamo perché altri possano
 usarle, nient'altro. Con la chiave publishable, le policy mostrano solo i dati pubblici: consultazioni,
 proposte pubblicate con i loro elementi, valutazioni, commenti, nome e comune dei profili, catalogo,
 prezzario e comuni. Le bozze le vede solo il loro autore (BR-07); l'email non è mai esposta (RNF-R09).
-Le scritture richiedono un utente autenticato e passano dalle policy ([03](03-modello-dati.md)).
+Le scritture richiedono un utente autenticato e passano dalle policy ([04](04-modello-dati.md)).
 
 Le chiamiamo con `fetch` da `src/api.js`. Ogni richiesta porta l'header `apikey` (la chiave publishable:
 quale progetto) e, da autenticati, `Authorization: Bearer <access_token>` (chi).
@@ -52,4 +52,4 @@ I nomi delle tabelle e delle colonne sono provvisori.
 Non scriviamo funzioni SQL da chiamare come `/rest/v1/rpc/…`. Il costo di una proposta, la media delle
 valutazioni con l'ordinamento delle proposte e la sintesi per il promotore (estensione) si calcolano nel
 front end, a partire dai dati letti con gli endpoint qui sopra. Nel database ci sono solo due trigger, eseguiti dal database stesso: `valida_proposta`, quando una
-proposta passa da bozza a pubblicata, e `handle_new_user`, che crea il profilo alla registrazione ([04](04-architettura.md)).
+proposta passa da bozza a pubblicata, e `handle_new_user`, che crea il profilo alla registrazione ([05](05-architettura.md)).

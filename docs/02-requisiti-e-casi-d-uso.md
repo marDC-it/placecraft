@@ -5,8 +5,8 @@
 > funzionali, le regole di dominio e i vincoli sono nell'ultima sezione,
 > [Requisiti non funzionali](#requisiti-non-funzionali). Adottiamo uno **sviluppo incrementale**: il
 > primo incremento è il nucleo, le estensioni vengono dopo. I termini hanno il significato del
-> [glossario](09-glossario.md); le questioni ancora da decidere sono raccolte in
-> [10](10-da-decidere.md).
+> [glossario](10-glossario.md); le questioni ancora da decidere sono raccolte in
+> [11](11-da-decidere.md).
 
 Nel nucleo ci sono tre casi d'uso, uno per ciascun obiettivo che un utente porta a Placecraft:
 il promotore apre una consultazione, il cittadino propone come sistemare lo spazio, il cittadino dà il
@@ -56,7 +56,7 @@ descritte nelle schede.
 | UC4 | Esprimere un parere sulle proposte | Cittadino | user-goal |
 
 I mockup coprono le schermate dei tre casi d'uso: apertura di una consultazione (UC2); editor (UC3); elenco delle consultazioni, pagina di una consultazione, pagina di una proposta (UC4); più, in forma semplice, registrazione, accesso e account (UC1). Le tavole sono in
-[11](11-mockup.md).
+[03](03-mockup.md).
 
 **Regole comuni.** Valgono per tutti i casi d'uso e sono definite nella sezione finale: una consultazione
 è aperta fino alla scadenza, poi è chiusa (BR-01); ogni costo è una «stima indicativa, IVA esclusa», con
@@ -176,7 +176,7 @@ elementi: da qui in poi non chiede più nulla a OpenStreetMap (RNF-R05).
 **Varianti tecnologiche e dei dati**
 
 - 4, 6. La ricerca usa Nominatim, il perimetro e gli elementi Overpass; parametri, criteri di filtro e
-  conversione dei dati sono in [06](06-fonti-dati.md).
+  conversione dei dati sono in [07](07-fonti-dati.md).
 
 **Frequenza:** rara; poche volte per promotore.
 
@@ -411,19 +411,19 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 
 | ID | Regola | Variabilità | Fonte |
 |---|---|---|---|
-| BR-01 | Una consultazione è **aperta** finché non è trascorsa la scadenza fissata dal promotore, poi è **chiusa**. Il passaggio avviene da sé, alla scadenza, senza l'intervento di nessuno. A consultazione chiusa non si pubblicano proposte, non si danno valutazioni e non si scrivono commenti, né si modificano o eliminano valutazioni e commenti. | bassa; con E8 il promotore può chiudere in anticipo (anticipando la scadenza) | UC3, UC4; [07](07-decisioni.md) (25/11) |
+| BR-01 | Una consultazione è **aperta** finché non è trascorsa la scadenza fissata dal promotore, poi è **chiusa**. Il passaggio avviene da sé, alla scadenza, senza l'intervento di nessuno. A consultazione chiusa non si pubblicano proposte, non si danno valutazioni e non si scrivono commenti, né si modificano o eliminano valutazioni e commenti. | bassa; con E8 il promotore può chiudere in anticipo (anticipando la scadenza) | UC3, UC4; [08](08-decisioni.md) (25/11) |
 | BR-02 | Solo un promotore apre una consultazione. Un promotore è un cittadino **abilitato a mano**, fuori dall'applicazione; insieme all'abilitazione riceve il suo **nome** di ente (es. «Comune di Celano»), che compare sulle consultazioni che apre. | bassa; E13 aggiunge l'ambito territoriale | UC1, UC2; Requisiti del corso |
-| BR-03 | Si aprono consultazioni solo su parchi, giardini e piazze con un perimetro chiuso, che si trovano in una regione di cui il sistema ha il prezzario (oggi l'Abruzzo). | media: con E12 altre regioni | UC2; [07](07-decisioni.md) (09/12) |
+| BR-03 | Si aprono consultazioni solo su parchi, giardini e piazze con un perimetro chiuso, che si trovano in una regione di cui il sistema ha il prezzario (oggi l'Abruzzo). | media: con E12 altre regioni | UC2; [08](08-decisioni.md) (09/12) |
 | BR-04 | Regione e anno del prezzario di una consultazione si fissano alla sua apertura e non cambiano più: tutti i costi della consultazione si calcolano con quell'edizione. | bassa | UC2, UC3 |
 | BR-05 | Il budget copre solo gli **elementi nuovi**. Spostare o rimuovere un elemento esistente ha costo zero; nel computo metrico compare con la nota «non conteggiato nel budget». | media: è un'ipotesi di progetto | UC3 (ipotesi di progetto) |
-| BR-06 | Una proposta è **valida** se il suo costo, ricalcolato sui prezzi del prezzario della consultazione, non supera il budget, e se ogni elemento aggiunto o spostato sta dentro il perimetro e fuori dalle aree escluse. Si pubblica solo una proposta valida, e solo nella versione salvata. | bassa | UC3; [07](07-decisioni.md) (09/12) |
+| BR-06 | Una proposta è **valida** se il suo costo, ricalcolato sui prezzi del prezzario della consultazione, non supera il budget, e se ogni elemento aggiunto o spostato sta dentro il perimetro e fuori dalle aree escluse. Si pubblica solo una proposta valida, e solo nella versione salvata. | bassa | UC3; [08](08-decisioni.md) (09/12) |
 | BR-07 | Ogni cittadino ha al massimo **una bozza** per consultazione, visibile, modificabile ed eliminabile solo da lui. | bassa | UC3 |
 | BR-08 | Una proposta pubblicata non si modifica e non si elimina. | media: E3 permette di ritirarla | UC3 |
 | BR-09 | Ogni cittadino dà al massimo **una valutazione** per proposta, da 1 a 5 stelle a passi di mezza stella, e non può valutare le proprie proposte. | bassa | UC4 |
 | BR-10 | Valutazioni e commenti si cambiano, si ritirano o si eliminano solo dal loro autore, e solo a consultazione aperta (BR-01). | media: con E2 il promotore elimina commenti altrui | UC4 |
-| BR-11 | Ogni utente ha un **nome**, obbligatorio, lungo da 2 a 60 caratteri, non necessariamente unico: è l'unico dato che gli altri vedono accanto alle sue proposte, valutazioni e commenti. Un cittadino può cambiarlo; un promotore no, perché il suo nome è fissato all'abilitazione (BR-02). | bassa; i limiti di lunghezza possono cambiare | UC1; [03](03-modello-dati.md) |
-| BR-12 | Il **comune** di un cittadino (facoltativo) e quello di una consultazione (obbligatorio) sono uno dei comuni d'Abruzzo dell'elenco ISTAT, identificati dal codice ISTAT. Il comune di una consultazione lo propone il sistema e lo conferma il promotore. | media: l'elenco ISTAT si aggiorna; con E12 altre regioni | UC1, UC2, UC4; [06](06-fonti-dati.md) |
-| BR-13 | Il promotore di una consultazione non vi fa proposte e non vi valuta proposte; può commentare. | media: si può allentare se servisse | UC3 (1c), UC4 (7b); [07](07-decisioni.md) (10/12) |
+| BR-11 | Ogni utente ha un **nome**, obbligatorio, lungo da 2 a 60 caratteri, non necessariamente unico: è l'unico dato che gli altri vedono accanto alle sue proposte, valutazioni e commenti. Un cittadino può cambiarlo; un promotore no, perché il suo nome è fissato all'abilitazione (BR-02). | bassa; i limiti di lunghezza possono cambiare | UC1; [04](04-modello-dati.md) |
+| BR-12 | Il **comune** di un cittadino (facoltativo) e quello di una consultazione (obbligatorio) sono uno dei comuni d'Abruzzo dell'elenco ISTAT, identificati dal codice ISTAT. Il comune di una consultazione lo propone il sistema e lo conferma il promotore. | media: l'elenco ISTAT si aggiorna; con E12 altre regioni | UC1, UC2, UC4; [07](07-fonti-dati.md) |
+| BR-13 | Il promotore di una consultazione non vi fa proposte e non vi valuta proposte; può commentare. | media: si può allentare se servisse | UC3 (1c), UC4 (7b); [08](08-decisioni.md) (10/12) |
 
 ### Usabilità
 
@@ -439,7 +439,7 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 | RNF-U08 | Accanto a ogni valutazione media si mostra il numero di valutazioni (es. «4,5 ★ (12)»). | UC4 |
 | RNF-U09 | Una ricerca con filtri e ordinamento si può ricaricare o condividere come link, ottenendo lo stesso risultato. | UC4 |
 | RNF-U10 | Quando un'operazione richiede l'accesso, il sistema lo chiede prima che il cittadino inserisca dati (l'editor si apre solo da autenticati; a chi non è autenticato, al posto della valutazione e del commento, si propone l'accesso). Dopo l'accesso il cittadino torna alla pagina da cui era partito. | UC1; UC2 e UC3 (precondizione); UC4 (7a, 9a) |
-| RNF-U11 | Il nome di un promotore è sempre accompagnato da un **contrassegno** «Promotore», che solo il sistema può assegnare: sulle consultazioni, sulle loro pagine e accanto ai suoi commenti. | UC2, UC4; rischio che un cittadino prenda il nome di un ente (BR-11); [07](07-decisioni.md) (10/12) |
+| RNF-U11 | Il nome di un promotore è sempre accompagnato da un **contrassegno** «Promotore», che solo il sistema può assegnare: sulle consultazioni, sulle loro pagine e accanto ai suoi commenti. | UC2, UC4; rischio che un cittadino prenda il nome di un ente (BR-11); [08](08-decisioni.md) (10/12) |
 | RNF-U12 | Tutti i moduli (registrazione, accesso, account, apertura di una consultazione, titolo e descrizione della proposta, commenti) hanno etichette visibili, segnalano accanto a ciascun campo l'errore che lo riguarda e sono compilabili da tastiera; il testo ha un contrasto conforme al livello AA delle WCAG 2.1. | UC1–UC4 |
 
 ### Affidabilità e sicurezza
@@ -447,15 +447,15 @@ di dominio la colonna «Variabilità» dice quanto è probabile che la regola ca
 | ID | Requisito | Fonte |
 |---|---|---|
 | RNF-R01 | Se un salvataggio non riesce (errore di rete o del server), il sistema non perde i dati inseriti: le modifiche dell'editor, i dati di una consultazione in apertura, una valutazione o il testo di un commento restano dove sono, e il cittadino può riprovare. | UC2 (10a), UC3 (6b, 10a), UC4 (8a, 10a) |
-| RNF-R02 | La validità di una proposta (BR-06) la verifica il server al momento della pubblicazione, senza fidarsi del costo o degli avvisi calcolati nel browser. Il calcolo nel browser serve solo alla risposta immediata dell'editor. | UC3; proposta; [04](04-architettura.md) |
-| RNF-R03 | Le regole BR-01, BR-02, BR-07, BR-08, BR-09, BR-10, BR-11, BR-12 e BR-13 sono applicate dal database (policy di Row Level Security, vincoli e permessi sulle colonne) e valgono anche per le richieste che non passano dall'interfaccia. | Requisiti del corso; [03](03-modello-dati.md) |
-| RNF-R04 | Una consultazione è visibile ai cittadini solo quando è salvata completa, con perimetro ed elementi esistenti; se l'apertura si interrompe, quella incompleta non compare in nessun elenco. | UC2 (garanzia minima, 10a); [03](03-modello-dati.md) |
+| RNF-R02 | La validità di una proposta (BR-06) la verifica il server al momento della pubblicazione, senza fidarsi del costo o degli avvisi calcolati nel browser. Il calcolo nel browser serve solo alla risposta immediata dell'editor. | UC3; proposta; [05](05-architettura.md) |
+| RNF-R03 | Le regole BR-01, BR-02, BR-07, BR-08, BR-09, BR-10, BR-11, BR-12 e BR-13 sono applicate dal database (policy di Row Level Security, vincoli e permessi sulle colonne) e valgono anche per le richieste che non passano dall'interfaccia. | Requisiti del corso; [04](04-modello-dati.md) |
+| RNF-R04 | Una consultazione è visibile ai cittadini solo quando è salvata completa, con perimetro ed elementi esistenti; se l'apertura si interrompe, quella incompleta non compare in nessun elenco. | UC2 (garanzia minima, 10a); [04](04-modello-dati.md) |
 | RNF-R05 | Dopo l'apertura, una consultazione non dipende più da OpenStreetMap: perimetro ed elementi esistenti si leggono dalla copia salvata nel database. | UC2 (garanzia di successo) |
-| RNF-R06 | Ogni account ha il suo profilo, con il nome (e l'eventuale comune) dati alla registrazione: non esiste un account senza profilo. | UC1; [07](07-decisioni.md) (10/12) |
+| RNF-R06 | Ogni account ha il suo profilo, con il nome (e l'eventuale comune) dati alla registrazione: non esiste un account senza profilo. | UC1; [08](08-decisioni.md) (10/12) |
 | RNF-R07 | Se il salvataggio di una valutazione non riesce, l'interfaccia torna alla valutazione precedente: ciò che è mostrato coincide sempre con ciò che è salvato. | UC4 (8a) |
 | RNF-R08 | I testi inseriti dagli utenti (nomi, titoli, descrizioni, commenti) sono sempre mostrati come testo, mai interpretati come HTML. | UC1–UC4 |
-| RNF-R09 | L'email di un utente non è mai mostrata ad altri utenti né restituita dalle API pubbliche: resta nel servizio di autenticazione. | UC1; [05](05-api-rest.md) |
-| RNF-R10 | L'abilitazione a promotore e il nome di un promotore non si modificano dall'applicazione, nemmeno con richieste costruite a mano. | BR-02, BR-11; [03](03-modello-dati.md) |
+| RNF-R09 | L'email di un utente non è mai mostrata ad altri utenti né restituita dalle API pubbliche: resta nel servizio di autenticazione. | UC1; [06](06-api-rest.md) |
+| RNF-R10 | L'abilitazione a promotore e il nome di un promotore non si modificano dall'applicazione, nemmeno con richieste costruite a mano. | BR-02, BR-11; [04](04-modello-dati.md) |
 | RNF-R11 | Le password sono gestite solo dal servizio di autenticazione e hanno almeno 8 caratteri. | UC1 |
 | RNF-R12 | La sessione resta solo nella memoria della pagina, mai in `localStorage` o in altri archivi del browser, dove qualunque script della pagina potrebbe leggerla: ricaricando o chiudendo la pagina si esce. Finché la pagina è aperta, il token d'accesso, che scade dopo un'ora, si rinnova da sé. | UC1; lezione «Context, login and deploy» (dove vive il token) |
 
@@ -469,16 +469,16 @@ connessione domestica e sui dati della demo (gli spazi pubblici dell'Aquila).
 | RNF-P01 | Dopo ogni aggiunta, spostamento o rimozione di un elemento, l'editor aggiorna costo, avvisi e computo metrico entro 200 ms, senza attendere risposte dal server. | UC3 |
 | RNF-P02 | L'editor rispetta il limite di RNF-P01 anche con 300 elementi sulla mappa, tra esistenti e nuovi. | UC3 |
 | RNF-P03 | I dati dell'elenco delle consultazioni, della pagina di una consultazione e della pagina di una proposta compaiono entro 2 secondi dalla richiesta; lo sfondo della mappa può completarsi dopo. | UC4 |
-| RNF-P04 | Se una richiesta a OpenStreetMap non risponde entro 30 secondi, o risponde con un errore (il servizio pubblico a volte risponde 503 per sovraccarico), il sistema la considera fallita e offre di riprovare. | UC2 (4-6a); [06](06-fonti-dati.md) |
+| RNF-P04 | Se una richiesta a OpenStreetMap non risponde entro 30 secondi, o risponde con un errore (il servizio pubblico a volte risponde 503 per sovraccarico), il sistema la considera fallita e offre di riprovare. | UC2 (4-6a); [07](07-fonti-dati.md) |
 
 ### Supportabilità
 
 | ID | Requisito | Fonte |
 |---|---|---|
 | RNF-S01 | Tutte le chiamate al server stanno in un solo modulo, `src/api.js`; i component non chiamano mai `fetch` direttamente. Cambiare server richiede di modificare solo quel modulo. | Requisiti del corso |
-| RNF-S02 | Aggiungere una regione richiede solo di importarne il prezzario e associarne le voci ai tipi del catalogo, senza modificare il codice dell'applicazione. | estensione E12; [06](06-fonti-dati.md) |
+| RNF-S02 | Aggiungere una regione richiede solo di importarne il prezzario e associarne le voci ai tipi del catalogo, senza modificare il codice dell'applicazione. | estensione E12; [07](07-fonti-dati.md) |
 | RNF-S03 | Lo schema del database, i vincoli, le policy e i trigger sono definiti in file SQL versionati in `supabase/migrations/`, da cui il database si ricrea da zero. | README del repository |
-| RNF-S04 | I dati importati (prezzario, catalogo, comuni) sono nel repository, in `data/`, ciascuno con la sua fonte, e si caricano una volta nel database: l'applicazione non li chiede alle fonti durante l'uso. Il prezzario si rigenera dal PDF ufficiale con `scripts/estrai-prezzario.mjs`. | [06](06-fonti-dati.md) |
+| RNF-S04 | I dati importati (prezzario, catalogo, comuni) sono nel repository, in `data/`, ciascuno con la sua fonte, e si caricano una volta nel database: l'applicazione non li chiede alle fonti durante l'uso. Il prezzario si rigenera dal PDF ufficiale con `scripts/estrai-prezzario.mjs`. | [07](07-fonti-dati.md) |
 | RNF-S05 | Il codice non dà errori con la configurazione ESLint del progetto (`npm run lint`). | configurazione del progetto |
 
 ### Vincoli di progettazione e implementazione
@@ -487,8 +487,8 @@ connessione domestica e sui dati della demo (gli spazi pubblici dell'Aquila).
 |---|---|---|
 | RNF-C01 | Front end in React 19 su Vite, con i component in file `.jsx`. | Requisiti del corso |
 | RNF-C02 | Una sola tecnologia di stile, usata in modo coerente in tutta l'applicazione. | Requisiti del corso |
-| RNF-C03 | Navigazione con React Router: ogni vista ha il suo URL. | Requisiti del corso; [04](04-architettura.md) |
-| RNF-C04 | Server: Supabase (PostgreSQL con PostGIS, PostgREST, Auth), usato anche in sviluppo al posto di json-server. Le chiamate si fanno con `fetch` (API REST e API di autenticazione), senza la libreria supabase-js. Nel database, oltre a tabelle, vincoli e policy, ci sono solo due trigger scritti da noi: `valida_proposta` (BR-06) e `handle_new_user` (RNF-R06). Nessuna funzione RPC: costo, computo, medie delle valutazioni e ordinamenti si calcolano nel front end. | Requisiti del corso; [04](04-architettura.md), [05](05-api-rest.md) |
+| RNF-C03 | Navigazione con React Router: ogni vista ha il suo URL. | Requisiti del corso; [05](05-architettura.md) |
+| RNF-C04 | Server: Supabase (PostgreSQL con PostGIS, PostgREST, Auth), usato anche in sviluppo al posto di json-server. Le chiamate si fanno con `fetch` (API REST e API di autenticazione), senza la libreria supabase-js. Nel database, oltre a tabelle, vincoli e policy, ci sono solo due trigger scritti da noi: `valida_proposta` (BR-06) e `handle_new_user` (RNF-R06). Nessuna funzione RPC: costo, computo, medie delle valutazioni e ordinamenti si calcolano nel front end. | Requisiti del corso; [05](05-architettura.md), [06](06-api-rest.md) |
 | RNF-C05 | Esclusi: un server proprio su una PaaS gratuita, framework con rendering lato server (Next.js, Remix), Docker. | Requisiti del corso |
 | RNF-C06 | Il front end è pubblicato su Vercel; URL e chiave pubblica (*publishable*) di Supabase sono impostati nelle variabili d'ambiente di Vercel. Nel bundle compare solo la chiave pubblica: nessuna chiave con privilegi amministrativi, e `.env.local` non è nel repository. | Requisiti del corso |
 | RNF-C07 | Chiunque abbia il link dell'applicazione pubblicata può registrarsi e usarla, senza passaggi che dipendano da noi. | Requisiti del corso |
@@ -498,19 +498,19 @@ connessione domestica e sui dati della demo (gli spazi pubblici dell'Aquila).
 
 | ID | Requisito | Fonte |
 |---|---|---|
-| RNF-I01 | **Nominatim**: il sistema rispetta la policy d'uso del servizio pubblico, cioè al massimo una richiesta al secondo per l'intera applicazione, nessuna ricerca automatica mentre si digita, richieste che identificano l'applicazione, attribuzione di OpenStreetMap sui risultati (RNF-L01). In Placecraft la ricerca parte solo su richiesta del promotore. | UC2; Nominatim Usage Policy; [06](06-fonti-dati.md) |
-| RNF-I02 | **Overpass**: interrogato solo durante l'apertura di una consultazione, una volta per lo spazio scelto; il risultato è copiato nel database (RNF-R05). | UC2; [06](06-fonti-dati.md) |
-| RNF-I03 | **Tile della mappa (OpenFreeMap)**: usate solo per lo sfondo della mappa, con l'attribuzione richiesta dal servizio (RNF-L02). | [06](06-fonti-dati.md) |
+| RNF-I01 | **Nominatim**: il sistema rispetta la policy d'uso del servizio pubblico, cioè al massimo una richiesta al secondo per l'intera applicazione, nessuna ricerca automatica mentre si digita, richieste che identificano l'applicazione, attribuzione di OpenStreetMap sui risultati (RNF-L01). In Placecraft la ricerca parte solo su richiesta del promotore. | UC2; Nominatim Usage Policy; [07](07-fonti-dati.md) |
+| RNF-I02 | **Overpass**: interrogato solo durante l'apertura di una consultazione, una volta per lo spazio scelto; il risultato è copiato nel database (RNF-R05). | UC2; [07](07-fonti-dati.md) |
+| RNF-I03 | **Tile della mappa (OpenFreeMap)**: usate solo per lo sfondo della mappa, con l'attribuzione richiesta dal servizio (RNF-L02). | [07](07-fonti-dati.md) |
 
 ### Aspetti legali
 
 | ID | Requisito | Fonte |
 |---|---|---|
-| RNF-L01 | Ogni mappa, e la lista dei risultati della ricerca dello spazio, mostra senza che l'utente debba interagire l'attribuzione «© OpenStreetMap contributors» con il collegamento alla pagina del copyright. Vale anche per perimetri ed elementi copiati nel database (licenza ODbL). | [06](06-fonti-dati.md); Nominatim Usage Policy |
-| RNF-L02 | Ogni mappa mostra anche l'attribuzione delle tile richiesta da OpenFreeMap. | [06](06-fonti-dati.md) |
-| RNF-L03 | Ogni costo mostrato è accompagnato dalla dicitura «stima indicativa, IVA esclusa»; il computo metrico riporta la fonte: «Prezzi: Prezzario Regione Abruzzo 2026 (DGR 434/2026)», e sotto il computo la nota «Prezzi comprensivi di spese generali (15%) e utile d'impresa (10%). Esclusi: IVA, spese tecniche, costi aggiuntivi per la sicurezza del cantiere e lavori non compresi nelle voci, per esempio scavi, allacci e pavimentazioni». La fonte si cita senza link diretto al sito della Regione. | [06](06-fonti-dati.md) |
-| RNF-L04 | L'applicazione riporta la fonte dell'elenco dei comuni come chiede la licenza CC BY 4.0: «Elenco dei comuni: ISTAT, 21/02/2026, CC BY 4.0; estratti i comuni d'Abruzzo», con il link alla licenza. | [06](06-fonti-dati.md) |
-| RNF-L05 | Il sistema raccoglie solo i dati personali necessari: email e password per l'accesso, il nome e, facoltativamente, il comune. Nome e comune sono **pubblici**, e la registrazione lo dice al cittadino prima che li inserisca. | UC1; [07](07-decisioni.md) (10/12) |
+| RNF-L01 | Ogni mappa, e la lista dei risultati della ricerca dello spazio, mostra senza che l'utente debba interagire l'attribuzione «© OpenStreetMap contributors» con il collegamento alla pagina del copyright. Vale anche per perimetri ed elementi copiati nel database (licenza ODbL). | [07](07-fonti-dati.md); Nominatim Usage Policy |
+| RNF-L02 | Ogni mappa mostra anche l'attribuzione delle tile richiesta da OpenFreeMap. | [07](07-fonti-dati.md) |
+| RNF-L03 | Ogni costo mostrato è accompagnato dalla dicitura «stima indicativa, IVA esclusa»; il computo metrico riporta la fonte: «Prezzi: Prezzario Regione Abruzzo 2026 (DGR 434/2026)», e sotto il computo la nota «Prezzi comprensivi di spese generali (15%) e utile d'impresa (10%). Esclusi: IVA, spese tecniche, costi aggiuntivi per la sicurezza del cantiere e lavori non compresi nelle voci, per esempio scavi, allacci e pavimentazioni». La fonte si cita senza link diretto al sito della Regione. | [07](07-fonti-dati.md) |
+| RNF-L04 | L'applicazione riporta la fonte dell'elenco dei comuni come chiede la licenza CC BY 4.0: «Elenco dei comuni: ISTAT, 21/02/2026, CC BY 4.0; estratti i comuni d'Abruzzo», con il link alla licenza. | [07](07-fonti-dati.md) |
+| RNF-L05 | Il sistema raccoglie solo i dati personali necessari: email e password per l'accesso, il nome e, facoltativamente, il comune. Nome e comune sono **pubblici**, e la registrazione lo dice al cittadino prima che li inserisca. | UC1; [08](08-decisioni.md) (10/12) |
 
 ### Aspetti operativi
 

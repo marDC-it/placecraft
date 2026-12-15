@@ -1,4 +1,4 @@
-# 09 · Glossario
+# 10 · Glossario
 
 I termini con un significato preciso in Placecraft, nell'ordine alfabetico. Nei documenti e
 nell'interfaccia si usano con questo significato.

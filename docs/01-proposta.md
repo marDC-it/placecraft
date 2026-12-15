@@ -4,7 +4,7 @@ Prima versione consegnata il 20 novembre 2026; versione definitiva, aggiornata a
 professore, del 25 novembre 2026 (testo in fondo).
 
 **Esito (24 novembre 2026): accettata con condizioni.** Come le recepiamo è in
-[07-decisioni.md](07-decisioni.md).
+[08-decisioni.md](08-decisioni.md).
 
 ## Rilievi e condizione, in sintesi
 

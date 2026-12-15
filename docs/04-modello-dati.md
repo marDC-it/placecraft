@@ -1,4 +1,4 @@
-# 03 · Modello dei dati
+# 04 · Modello dei dati
 
 > Bozza: nomi delle tabelle e delle colonne da confermare quando scriviamo lo schema in
 > `supabase/migrations/`. Le regole di dominio (`BR-…`) e i requisiti non funzionali (`RNF-…`) citati
@@ -51,8 +51,8 @@ requisito in [02](02-requisiti-e-casi-d-uso.md#requisiti-non-funzionali).
 | Un utente modifica solo il proprio profilo, e solo nome e comune | BR-11, BR-12 | policy di `update` su `profiles` (`id = auth.uid()`); `grant update (nome, comune) on profiles to authenticated`, nessun'altra colonna |
 | Un promotore non cambia il proprio nome | BR-11, RNF-R10 | nella stessa policy, `with check`: `not is_promoter or nome = (select p.nome from profiles p where p.id = auth.uid())` (da provare con un test) |
 | `is_promoter` non si modifica dall'app | BR-02, RNF-R10 | escluso dal `grant` qui sopra; lo impostiamo a mano, insieme al nome dell'ente (RNF-O02) |
-| Una proposta pubblicata è dentro il budget e dentro il perimetro | BR-06, RNF-R02 | **`valida_proposta`** (trigger sul passaggio da bozza a pubblicata): ricalcola il costo da composizioni e prezzario e controlla con `ST_Contains` ogni elemento aggiunto o spostato, aree escluse comprese; nel costo entrano solo gli elementi `aggiunto` (BR-05). Se rifiuta, solleva un errore con un codice (`fuori_budget`, `fuori_perimetro`) e i dettagli, che il front end traduce in un messaggio ([04](04-architettura.md)) |
+| Una proposta pubblicata è dentro il budget e dentro il perimetro | BR-06, RNF-R02 | **`valida_proposta`** (trigger sul passaggio da bozza a pubblicata): ricalcola il costo da composizioni e prezzario e controlla con `ST_Contains` ogni elemento aggiunto o spostato, aree escluse comprese; nel costo entrano solo gli elementi `aggiunto` (BR-05). Se rifiuta, solleva un errore con un codice (`fuori_budget`, `fuori_perimetro`) e i dettagli, che il front end traduce in un messaggio ([05](05-architettura.md)) |
 
 ## Decisioni aperte
 
-Le questioni ancora aperte che riguardano il modello dei dati sono in [10](10-da-decidere.md).
+Le questioni ancora aperte che riguardano il modello dei dati sono in [11](11-da-decidere.md).
